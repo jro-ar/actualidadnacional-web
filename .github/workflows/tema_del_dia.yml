@@ -1,0 +1,32 @@
+name: Tema del dia (tendencias de Google)
+
+on:
+  schedule:
+    - cron: '7 14 * * *'
+    - cron: '7 21 * * *'
+  workflow_dispatch:
+    inputs:
+      publicar:
+        description: "si = publica en la web; no = solo prueba"
+        required: true
+        default: "no"
+        type: choice
+        options: ["no", "si"]
+
+jobs:
+  tema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - name: Buscar el tema del dia y publicar una nota
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ACTUALIDAD_PANEL_USER: ${{ secrets.ACTUALIDAD_PANEL_USER }}
+          ACTUALIDAD_PANEL_PASS: ${{ secrets.ACTUALIDAD_PANEL_PASS }}
+          PUBLICAR: ${{ github.event_name == 'schedule' && 'si' || inputs.publicar }}
+        run: python tema_del_dia.py
