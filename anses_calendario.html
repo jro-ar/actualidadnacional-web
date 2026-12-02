@@ -362,11 +362,49 @@
   
     
 
-      <div class="form-group"><div class="view view-estilos view-id-estilos view-display-id-block_1 js-view-dom-id-d8b2254a10c4db56309dcc74bfd35681522d4f48fb36f2be61b62548c260d01b">
+      <div class="form-group"><div class="view view-estilos view-id-estilos view-display-id-block_1 js-view-dom-id-7ee2af95c0ac5b66f941e8daec4cb7b7299008791ee41e1fca1f60b34f57237e">
   
     
       <div class="view-header">
       <style>
+
+@media (min-width: 768px) {
+ section.bannerGris .hijo > p.leyenda-aguinaldo {
+   display: block !important;
+   width: 100% !important;
+   color: #50535c !important;
+   padding-left: 85px !important;;
+   box-sizing: border-box;
+   font-size: 16px;
+   margin-top: 15px;
+ }
+}
+
+@media (max-width: 768px) {
+ .accordion-content p.leyenda-aguinaldo {
+  font-size: 14px !important;
+  color: #50535c;
+  margin-top: 15px;	
+ }
+}
+
+
+
+
+@media screen and (max-width: 767px) {
+ .institucional-header h3 {
+  font-size: 28px !important;
+  line-height: 32px !important;
+ }
+}
+
+.institucional-header h3 {
+  font-size: 32px;
+ }
+
+.path-mobile .views-exposed-form {
+ margin-bottom: 0px !important;
+}
 
 .page-node-type-noticia-anses .field--name-field-cuerpo {
  font-family: Arial,sans-serif !important;
@@ -656,6 +694,60 @@ section#block-consultabeneficios {
 }
 }
 </style>
+
+<script>
+(function () {
+
+  function agregarLeyendaAguinaldo() {
+
+    var selectores = [
+      '.bannerGris .hijo',
+      '.accordion-item .accordion-content .hijo'
+    ];
+
+    var bloques = document.querySelectorAll(selectores.join(','));
+
+    bloques.forEach(function (bloque) {
+
+      // Evitar insertar el texto más de una vez.
+      if (bloque.querySelector('.leyenda-aguinaldo')) {
+        return;
+      }
+
+      var parrafo = document.createElement('p');
+
+      parrafo.className = 'leyenda-aguinaldo';
+      parrafo.textContent = 'Junto con los haberes de diciembre cobrás también el medio aguinaldo y el bono.';
+
+      // Insertar al final del calendario.
+      bloque.appendChild(parrafo);
+
+    });
+  }
+
+  // Ejecutar cuando el DOM esté disponible.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', agregarLeyendaAguinaldo);
+  } else {
+    agregarLeyendaAguinaldo();
+  }
+
+  // Detectar actualizaciones AJAX.
+  if (window.MutationObserver) {
+
+    var observer = new MutationObserver(function () {
+      agregarLeyendaAguinaldo();
+    });
+
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true
+    });
+
+  }
+
+})();
+</script>
     </div>
       
   
@@ -882,7 +974,7 @@ section#block-consultabeneficios {
 																	
 													
 																	<h4 class="cobroMes">Mes a cobrar:
-										Noviembre
+										Diciembre
 									</h4>
 									<h5 class="leyendaCalendario">Podés consultar tu recibo de haberes en <strong>mi ANSES</strong> a partir de la fecha de inicio de este calendario</h5>
 																										
@@ -891,7 +983,7 @@ section#block-consultabeneficios {
 										<h3>Documentos terminados en 0</h3>
 									</div>
 									<div class="fecha">
-										<h3>11/11</h3>
+										<h3>9/12</h3>
 									</div>
 								</div>
 																				
@@ -901,7 +993,7 @@ section#block-consultabeneficios {
 										<h3>Documentos terminados en 1</h3>
 									</div>
 									<div class="fecha">
-										<h3>12/11</h3>
+										<h3>10/12</h3>
 									</div>
 								</div>
 																				
@@ -911,7 +1003,7 @@ section#block-consultabeneficios {
 										<h3>Documentos terminados en 2</h3>
 									</div>
 									<div class="fecha">
-										<h3>13/11</h3>
+										<h3>11/12</h3>
 									</div>
 								</div>
 																				
@@ -921,7 +1013,7 @@ section#block-consultabeneficios {
 										<h3>Documentos terminados en 3</h3>
 									</div>
 									<div class="fecha">
-										<h3>13/11</h3>
+										<h3>14/12</h3>
 									</div>
 								</div>
 																				
@@ -931,7 +1023,7 @@ section#block-consultabeneficios {
 										<h3>Documentos terminados en 4</h3>
 									</div>
 									<div class="fecha">
-										<h3>13/11</h3>
+										<h3>15/12</h3>
 									</div>
 								</div>
 																				
@@ -941,7 +1033,7 @@ section#block-consultabeneficios {
 										<h3>Documentos terminados en 5</h3>
 									</div>
 									<div class="fecha">
-										<h3>16/11</h3>
+										<h3>15/12</h3>
 									</div>
 								</div>
 																				
@@ -951,7 +1043,7 @@ section#block-consultabeneficios {
 										<h3>Documentos terminados en 6</h3>
 									</div>
 									<div class="fecha">
-										<h3>17/11</h3>
+										<h3>15/12</h3>
 									</div>
 								</div>
 																				
@@ -961,7 +1053,7 @@ section#block-consultabeneficios {
 										<h3>Documentos terminados en 7</h3>
 									</div>
 									<div class="fecha">
-										<h3>18/11</h3>
+										<h3>16/12</h3>
 									</div>
 								</div>
 																				
@@ -971,7 +1063,7 @@ section#block-consultabeneficios {
 										<h3>Documentos terminados en 8</h3>
 									</div>
 									<div class="fecha">
-										<h3>19/11</h3>
+										<h3>16/12</h3>
 									</div>
 								</div>
 																				
@@ -981,7 +1073,7 @@ section#block-consultabeneficios {
 										<h3>Documentos terminados en 9</h3>
 									</div>
 									<div class="fecha">
-										<h3>20/11</h3>
+										<h3>16/12</h3>
 									</div>
 								</div>
 																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																		</div>
@@ -1003,14 +1095,14 @@ section#block-consultabeneficios {
 				<div class="embarazo">
 																																																																																																																																																										
 																	<h4 class="cobroMes">Mes a cobrar:
-										Noviembre
+										Diciembre
 									</h4>
 																																									<div class="date">
 									<div style="background: #E7337D;" class="documento">
 										<h3>Documentos terminados en 0 y 1</h3>
 									</div>
 									<div class="fecha">
-										<h3>24/11</h3>
+										<h3>17/12</h3>
 									</div>
 								</div>
 																				
@@ -1019,7 +1111,7 @@ section#block-consultabeneficios {
 										<h3>Documentos terminados en 2 y 3</h3>
 									</div>
 									<div class="fecha">
-										<h3>25/11</h3>
+										<h3>18/12</h3>
 									</div>
 								</div>
 																				
@@ -1028,7 +1120,7 @@ section#block-consultabeneficios {
 										<h3>Documentos terminados en 4 y 5</h3>
 									</div>
 									<div class="fecha">
-										<h3>26/11</h3>
+										<h3>21/12</h3>
 									</div>
 								</div>
 																				
@@ -1037,7 +1129,7 @@ section#block-consultabeneficios {
 										<h3>Documentos terminados en 6 y 7</h3>
 									</div>
 									<div class="fecha">
-										<h3>27/11</h3>
+										<h3>22/12</h3>
 									</div>
 								</div>
 																				
@@ -1046,7 +1138,7 @@ section#block-consultabeneficios {
 										<h3>Documentos terminados en 8 y 9</h3>
 									</div>
 									<div class="fecha">
-										<h3>30/11</h3>
+										<h3>23/12</h3>
 									</div>
 								</div>
 																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																	</div>
@@ -1122,76 +1214,76 @@ section#block-consultabeneficios {
 			<div class="accordion-content">
 				<div class="prenatal">
 																																																																																																																																																																																																																																												<h4 class="cobroMes">Mes a cobrar:
-										Noviembre
+										Diciembre
 									</h4>
 																																										<div class="date"> <div style="background: #E7337D;" class="documento">
 										<h3>Documentos terminados en 0</h3>
 									</div>
 									<div class="fecha">
-										<h3>11/11</h3>
+										<h3>9/12</h3>
 									</div>
 								</div>
 																																																					<div class="date"> <div style="background: #E7337D;" class="documento">
 										<h3>Documentos terminados en 1</h3>
 									</div>
 									<div class="fecha">
-										<h3>12/11</h3>
+										<h3>10/12</h3>
 									</div>
 								</div>
 																																																					<div class="date"> <div style="background: #E7337D;" class="documento">
 										<h3>Documentos terminados en 2</h3>
 									</div>
 									<div class="fecha">
-										<h3>13/11</h3>
+										<h3>11/12</h3>
 									</div>
 								</div>
 																																																					<div class="date"> <div style="background: #E7337D;" class="documento">
 										<h3>Documentos terminados en 3</h3>
 									</div>
 									<div class="fecha">
-										<h3>16/11</h3>
+										<h3>14/12</h3>
 									</div>
 								</div>
 																																																					<div class="date"> <div style="background: #E7337D;" class="documento">
 										<h3>Documentos terminados en 4</h3>
 									</div>
 									<div class="fecha">
-										<h3>17/11</h3>
+										<h3>15/12</h3>
 									</div>
 								</div>
 																																																					<div class="date"> <div style="background: #E7337D;" class="documento">
 										<h3>Documentos terminados en 5</h3>
 									</div>
 									<div class="fecha">
-										<h3>18/11</h3>
+										<h3>16/12</h3>
 									</div>
 								</div>
 																																																					<div class="date"> <div style="background: #E7337D;" class="documento">
 										<h3>Documentos terminados en 6</h3>
 									</div>
 									<div class="fecha">
-										<h3>19/11</h3>
+										<h3>17/12</h3>
 									</div>
 								</div>
 																																																					<div class="date"> <div style="background: #E7337D;" class="documento">
 										<h3>Documentos terminados en 7</h3>
 									</div>
 									<div class="fecha">
-										<h3>20/11</h3>
+										<h3>18/12</h3>
 									</div>
 								</div>
 																																																					<div class="date"> <div style="background: #E7337D;" class="documento">
 										<h3>Documentos terminados en 8</h3>
 									</div>
 									<div class="fecha">
-										<h3>24/11</h3>
+										<h3>21/12</h3>
 									</div>
 								</div>
 																																																					<div class="date"> <div style="background: #E7337D;" class="documento">
 										<h3>Documentos terminados en 9</h3>
 									</div>
 									<div class="fecha">
-										<h3>25/11</h3>
+										<h3>22/12</h3>
 									</div>
 								</div>
 																																																																																																																																																																																																																																																																																																																																																																																																															</div>
@@ -1267,76 +1359,76 @@ section#block-consultabeneficios {
 			<div class="accordion-content">
 				<div class="prenatal">
 																																																																																																																																																																																																																																												<h4 class="cobroMes">Mes a cobrar:
-										Noviembre
+										Diciembre
 									</h4>
 																																										<div class="date"> <div style="background: #E7337D;" class="documento">
 										<h3>Documentos terminados en 0</h3>
 									</div>
 									<div class="fecha">
-										<h3>11/11</h3>
+										<h3>9/12</h3>
 									</div>
 								</div>
 																																																					<div class="date"> <div style="background: #E7337D;" class="documento">
 										<h3>Documentos terminados en 1</h3>
 									</div>
 									<div class="fecha">
-										<h3>12/11</h3>
+										<h3>10/12</h3>
 									</div>
 								</div>
 																																																					<div class="date"> <div style="background: #E7337D;" class="documento">
 										<h3>Documentos terminados en 2</h3>
 									</div>
 									<div class="fecha">
-										<h3>13/11</h3>
+										<h3>11/12</h3>
 									</div>
 								</div>
 																																																					<div class="date"> <div style="background: #E7337D;" class="documento">
 										<h3>Documentos terminados en 3</h3>
 									</div>
 									<div class="fecha">
-										<h3>16/11</h3>
+										<h3>14/12</h3>
 									</div>
 								</div>
 																																																					<div class="date"> <div style="background: #E7337D;" class="documento">
 										<h3>Documentos terminados en 4</h3>
 									</div>
 									<div class="fecha">
-										<h3>17/11</h3>
+										<h3>15/12</h3>
 									</div>
 								</div>
 																																																					<div class="date"> <div style="background: #E7337D;" class="documento">
 										<h3>Documentos terminados en 5</h3>
 									</div>
 									<div class="fecha">
-										<h3>18/11</h3>
+										<h3>16/12</h3>
 									</div>
 								</div>
 																																																					<div class="date"> <div style="background: #E7337D;" class="documento">
 										<h3>Documentos terminados en 6</h3>
 									</div>
 									<div class="fecha">
-										<h3>19/11</h3>
+										<h3>17/12</h3>
 									</div>
 								</div>
 																																																					<div class="date"> <div style="background: #E7337D;" class="documento">
 										<h3>Documentos terminados en 7</h3>
 									</div>
 									<div class="fecha">
-										<h3>20/11</h3>
+										<h3>18/12</h3>
 									</div>
 								</div>
 																																																					<div class="date"> <div style="background: #E7337D;" class="documento">
 										<h3>Documentos terminados en 8</h3>
 									</div>
 									<div class="fecha">
-										<h3>24/11</h3>
+										<h3>21/12</h3>
 									</div>
 								</div>
 																																																					<div class="date"> <div style="background: #E7337D;" class="documento">
 										<h3>Documentos terminados en 9</h3>
 									</div>
 									<div class="fecha">
-										<h3>25/11</h3>
+										<h3>22/12</h3>
 									</div>
 								</div>
 																																																																																																																																																																																																																																																																																																																																																																																																															</div>
@@ -1358,41 +1450,41 @@ section#block-consultabeneficios {
 			<div class="accordion-content">
 				<div class="pensionesNoContributivas">
 																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																<h4 class="cobroMes">Mes a cobrar:
-										Noviembre
+										Diciembre
 									</h4>
 																																										<div class="date"> <div style="background: #5F4C8E;" class="documento">
 										<h3>Documentos terminados en 0 y 1</h3>
 									</div>
 									<div class="fecha">
-										<h3>12/11</h3>
+										<h3>15/12</h3>
 									</div>
 								</div>
 																																																					<div class="date"> <div style="background: #5F4C8E;" class="documento">
 										<h3>Documentos terminados en 2 y 3</h3>
 									</div>
 									<div class="fecha">
-										<h3>13/11</h3>
+										<h3>16/12</h3>
 									</div>
 								</div>
 																																																					<div class="date"> <div style="background: #5F4C8E;" class="documento">
 										<h3>Documentos terminados en 4 y 5</h3>
 									</div>
 									<div class="fecha">
-										<h3>16/11</h3>
+										<h3>17/12</h3>
 									</div>
 								</div>
 																																																					<div class="date"> <div style="background: #5F4C8E;" class="documento">
 										<h3>Documentos terminados en 6 y 7</h3>
 									</div>
 									<div class="fecha">
-										<h3>17/11</h3>
+										<h3>18/12</h3>
 									</div>
 								</div>
 																																																					<div class="date"> <div style="background: #5F4C8E;" class="documento">
 										<h3>Documentos terminados en 8 y 9</h3>
 									</div>
 									<div class="fecha">
-										<h3>18/11</h3>
+										<h3>21/12</h3>
 									</div>
 								</div>
 																																																																																																																																																																																																												</div>
@@ -1415,20 +1507,20 @@ section#block-consultabeneficios {
 			<div class="accordion-content">
 				<div class="asignacionesNoContributivas">
 																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																							<h4 class="cobroMes">Mes a cobrar:
-										Noviembre
+										Diciembre
 									</h4>
 																																										<div class="date"> <div style="background: #5F4C8E;" class="documento">
 										<h3>Todos los documentos Primera Quincena</h3>
 									</div>
 									<div class="fecha">
-																					<h3>11/11 al 10/12</h3>
+																					<h3>11/12 al 12/1</h3>
 																			</div>
 								</div>
 																																																					<div class="date"> <div style="background: #5F4C8E;" class="documento">
 										<h3>Todos los documentos Segunda Quincena</h3>
 									</div>
 									<div class="fecha">
-																					<h3>25/11 al 10/12</h3>
+																					<h3>23/12 al 12/1</h3>
 																			</div>
 								</div>
 																																																																																																																																																																																		</div>
@@ -1449,41 +1541,41 @@ section#block-consultabeneficios {
 			<div class="accordion-content">
 				<div class="pensionesNoContributivas">
 																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																											<h4 class="cobroMes">Mes a cobrar:
-										Noviembre
+										Diciembre
 									</h4>
 																																										<div class="date"> <div style="background: #5F4C8E;" class="documento">
 										<h3>Documentos terminados en 0 y 1</h3>
 									</div>
 									<div class="fecha">
-										<h3>11/11</h3>
+										<h3>9/12</h3>
 									</div>
 								</div>
 																																																					<div class="date"> <div style="background: #5F4C8E;" class="documento">
 										<h3>Documentos terminados en 2 y 3</h3>
 									</div>
 									<div class="fecha">
-										<h3>12/11</h3>
+										<h3>10/12</h3>
 									</div>
 								</div>
 																																																					<div class="date"> <div style="background: #5F4C8E;" class="documento">
 										<h3>Documentos terminados en 4 y 5</h3>
 									</div>
 									<div class="fecha">
-										<h3>12/11</h3>
+										<h3>11/12</h3>
 									</div>
 								</div>
 																																																					<div class="date"> <div style="background: #5F4C8E;" class="documento">
 										<h3>Documentos terminados en 6 y 7</h3>
 									</div>
 									<div class="fecha">
-										<h3>12/11</h3>
+										<h3>11/12</h3>
 									</div>
 								</div>
 																																																					<div class="date"> <div style="background: #5F4C8E;" class="documento">
 										<h3>Documentos terminados en 8 y 9</h3>
 									</div>
 									<div class="fecha">
-										<h3>13/11</h3>
+										<h3>11/12</h3>
 									</div>
 								</div>
 																																																																																																																	</div>
@@ -1504,13 +1596,13 @@ section#block-consultabeneficios {
 			<div class="accordion-content">
 				<div class="asignacionesNoContributivas">
 																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																		<h4 class="cobroMes">Mes a cobrar:
-										Noviembre
+										Diciembre
 									</h4>
 																																										<div class="date"> <div style="background: #5F4C8E;" class="documento">
 										<h3>Todas las terminaciones de DNI</h3>
 									</div>
 									<div class="fecha">
-																					<h3>11/11 al 10/12</h3>
+																					<h3>9/12 al 12/1</h3>
 																			</div>
 								</div>
 																																																																																																				</div>
@@ -1534,14 +1626,14 @@ section#block-consultabeneficios {
 				<div class="pensionesNoContributivas">
 																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																								
 																	<h4 class="cobroMes">Mes a cobrar:
-										Noviembre
+										Diciembre
 									</h4>
 																																									<div class="date">
 									<div style="background: #3C7A5C;" class="documento">
 										<h3>Documentos terminados en 0 y 1</h3>
 									</div>
 									<div class="fecha">
-																					<h3>25/11</h3>
+																					<h3>22/12</h3>
 																			</div>
 								</div>
 																				
@@ -1550,7 +1642,7 @@ section#block-consultabeneficios {
 										<h3>Documentos terminados en 2 y 3</h3>
 									</div>
 									<div class="fecha">
-																					<h3>26/11</h3>
+																					<h3>23/12</h3>
 																			</div>
 								</div>
 																				
@@ -1559,7 +1651,7 @@ section#block-consultabeneficios {
 										<h3>Documentos terminados en 4 y 5</h3>
 									</div>
 									<div class="fecha">
-																					<h3>27/11</h3>
+																					<h3>28/12</h3>
 																			</div>
 								</div>
 																				
@@ -1568,7 +1660,7 @@ section#block-consultabeneficios {
 										<h3>Documentos terminados en 6 y 7</h3>
 									</div>
 									<div class="fecha">
-																					<h3>30/11</h3>
+																					<h3>29/12</h3>
 																			</div>
 								</div>
 																				
@@ -1577,7 +1669,7 @@ section#block-consultabeneficios {
 										<h3>Documentos terminados en 8 y 9</h3>
 									</div>
 									<div class="fecha">
-																					<h3>1/12</h3>
+																					<h3>30/12</h3>
 																			</div>
 								</div>
 																																			</div>
@@ -1600,14 +1692,14 @@ section#block-consultabeneficios {
 				<div class="nuevaCard">
 																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																									
 																	<h4 class="cobroMes">Mes a cobrar:
-										Octubre
+										Noviembre
 									</h4>
 																																									<div class="date">
 									<div style="background: #3C7A5C;" class="documento">
 										<h3>Todas las terminaciones de DNI</h3>
 									</div>
 									<div class="fecha">
-																					<h3>2/12 al 10/12</h3>
+																					<h3>4/1 al 12/1</h3>
 																			</div>
 								</div>
 																						</div>
@@ -1654,7 +1746,7 @@ section#block-consultabeneficios {
 								<h2>Jubilaciones y pensiones que no superen el haber mínimo</h2>
 									<div class="mesLeyenda">
 										<h3 class="cobroMes">Mes a cobrar:
-											Noviembre
+											Diciembre
 										</h3>
 										<h5 class="leyendaCalendario">Podés consultar tu recibo de haberes en <strong>mi ANSES</strong> a partir de la fecha de inicio de este calendario</h5>
 									</div>
@@ -1663,7 +1755,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 0</h4>
 							</div>
 							<div class="fecha">
-								<h3>11/11</h3>
+								<h3>9/12</h3>
 							</div>
 						</div>
 									
@@ -1671,7 +1763,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 1</h4>
 							</div>
 							<div class="fecha">
-								<h3>12/11</h3>
+								<h3>10/12</h3>
 							</div>
 						</div>
 									
@@ -1679,7 +1771,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 2</h4>
 							</div>
 							<div class="fecha">
-								<h3>13/11</h3>
+								<h3>11/12</h3>
 							</div>
 						</div>
 									
@@ -1687,7 +1779,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 3</h4>
 							</div>
 							<div class="fecha">
-								<h3>13/11</h3>
+								<h3>14/12</h3>
 							</div>
 						</div>
 									
@@ -1695,7 +1787,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 4</h4>
 							</div>
 							<div class="fecha">
-								<h3>13/11</h3>
+								<h3>15/12</h3>
 							</div>
 						</div>
 									
@@ -1703,7 +1795,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 5</h4>
 							</div>
 							<div class="fecha">
-								<h3>16/11</h3>
+								<h3>15/12</h3>
 							</div>
 						</div>
 									
@@ -1711,7 +1803,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 6</h4>
 							</div>
 							<div class="fecha">
-								<h3>17/11</h3>
+								<h3>15/12</h3>
 							</div>
 						</div>
 									
@@ -1719,7 +1811,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 7</h4>
 							</div>
 							<div class="fecha">
-								<h3>18/11</h3>
+								<h3>16/12</h3>
 							</div>
 						</div>
 									
@@ -1727,7 +1819,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 8</h4>
 							</div>
 							<div class="fecha">
-								<h3>19/11</h3>
+								<h3>16/12</h3>
 							</div>
 						</div>
 									
@@ -1735,7 +1827,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 9</h4>
 							</div>
 							<div class="fecha">
-								<h3>20/11</h3>
+								<h3>16/12</h3>
 							</div>
 						</div>
 									
@@ -1794,7 +1886,7 @@ section#block-consultabeneficios {
 																																																																																																																<div class="titulo">
 								<h2>Jubilaciones y pensiones que superen el haber mínimo</h2>
 								<h3 class="cobroMes">Mes a cobrar:
-									Noviembre
+									Diciembre
 								</h3>
 							</div>
 																											
@@ -1806,7 +1898,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 0 y 1</h4>
 							</div>
 							<div class="fecha">
-								<h3>24/11</h3>
+								<h3>17/12</h3>
 							</div>
 						</div>
 
@@ -1819,7 +1911,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 2 y 3</h4>
 							</div>
 							<div class="fecha">
-								<h3>25/11</h3>
+								<h3>18/12</h3>
 							</div>
 						</div>
 
@@ -1832,7 +1924,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 4 y 5</h4>
 							</div>
 							<div class="fecha">
-								<h3>26/11</h3>
+								<h3>21/12</h3>
 							</div>
 						</div>
 
@@ -1845,7 +1937,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 6 y 7</h4>
 							</div>
 							<div class="fecha">
-								<h3>27/11</h3>
+								<h3>22/12</h3>
 							</div>
 						</div>
 
@@ -1858,7 +1950,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 8 y 9</h4>
 							</div>
 							<div class="fecha">
-								<h3>30/11</h3>
+								<h3>23/12</h3>
 							</div>
 						</div>
 
@@ -1886,7 +1978,7 @@ section#block-consultabeneficios {
 																		<div class="tituloGris">
 								<h2>Asignación Familiar por Hijo y Asignación Universal por Hijo</h2>
 								<h3 class="cobroMes">Mes a cobrar:
-									Noviembre</h3>
+									Diciembre</h3>
 							</div>
 																											
 																		<div class="date">
@@ -1894,7 +1986,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 0</h4>
 							</div>
 							<div class="fecha">
-								<h3>11/11</h3>
+								<h3>9/12</h3>
 							</div>
 						</div>
 									
@@ -1904,7 +1996,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 1</h4>
 							</div>
 							<div class="fecha">
-								<h3>12/11</h3>
+								<h3>10/12</h3>
 							</div>
 						</div>
 									
@@ -1914,7 +2006,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 2</h4>
 							</div>
 							<div class="fecha">
-								<h3>13/11</h3>
+								<h3>11/12</h3>
 							</div>
 						</div>
 									
@@ -1924,7 +2016,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 3</h4>
 							</div>
 							<div class="fecha">
-								<h3>16/11</h3>
+								<h3>14/12</h3>
 							</div>
 						</div>
 									
@@ -1934,7 +2026,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 4</h4>
 							</div>
 							<div class="fecha">
-								<h3>17/11</h3>
+								<h3>15/12</h3>
 							</div>
 						</div>
 									
@@ -1944,7 +2036,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 5</h4>
 							</div>
 							<div class="fecha">
-								<h3>18/11</h3>
+								<h3>16/12</h3>
 							</div>
 						</div>
 									
@@ -1954,7 +2046,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 6</h4>
 							</div>
 							<div class="fecha">
-								<h3>19/11</h3>
+								<h3>17/12</h3>
 							</div>
 						</div>
 									
@@ -1964,7 +2056,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 7</h4>
 							</div>
 							<div class="fecha">
-								<h3>20/11</h3>
+								<h3>18/12</h3>
 							</div>
 						</div>
 									
@@ -1974,7 +2066,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 8</h4>
 							</div>
 							<div class="fecha">
-								<h3>24/11</h3>
+								<h3>21/12</h3>
 							</div>
 						</div>
 									
@@ -1984,7 +2076,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 9</h4>
 							</div>
 							<div class="fecha">
-								<h3>25/11</h3>
+								<h3>22/12</h3>
 							</div>
 						</div>
 									
@@ -2027,7 +2119,7 @@ section#block-consultabeneficios {
 																																																																																																																																																																																																																																																							<div class="titulo">
 								<h2>Asignación Por Embarazo</h2>
 								<h3 class="cobroMes">Mes a cobrar:
-									Noviembre</h3>
+									Diciembre</h3>
 							</div>
 																											
 
@@ -2038,7 +2130,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 0</h4>
 							</div>
 							<div class="fecha">
-								<h3>11/11</h3>
+								<h3>10/12</h3>
 							</div>
 						</div>
 
@@ -2051,7 +2143,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 1</h4>
 							</div>
 							<div class="fecha">
-								<h3>12/11</h3>
+								<h3>11/12</h3>
 							</div>
 						</div>
 
@@ -2064,7 +2156,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 2</h4>
 							</div>
 							<div class="fecha">
-								<h3>13/11</h3>
+								<h3>14/12</h3>
 							</div>
 						</div>
 
@@ -2077,7 +2169,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 3</h4>
 							</div>
 							<div class="fecha">
-								<h3>16/11</h3>
+								<h3>15/12</h3>
 							</div>
 						</div>
 
@@ -2090,7 +2182,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 4</h4>
 							</div>
 							<div class="fecha">
-								<h3>17/11</h3>
+								<h3>16/12</h3>
 							</div>
 						</div>
 
@@ -2103,7 +2195,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 5</h4>
 							</div>
 							<div class="fecha">
-								<h3>18/11</h3>
+								<h3>17/12</h3>
 							</div>
 						</div>
 
@@ -2116,7 +2208,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 6</h4>
 							</div>
 							<div class="fecha">
-								<h3>19/11</h3>
+								<h3>18/12</h3>
 							</div>
 						</div>
 
@@ -2129,7 +2221,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 7</h4>
 							</div>
 							<div class="fecha">
-								<h3>20/11</h3>
+								<h3>21/12</h3>
 							</div>
 						</div>
 
@@ -2142,7 +2234,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 8</h4>
 							</div>
 							<div class="fecha">
-								<h3>24/11</h3>
+								<h3>22/12</h3>
 							</div>
 						</div>
 
@@ -2155,7 +2247,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 9</h4>
 							</div>
 							<div class="fecha">
-								<h3>25/11</h3>
+								<h3>23/12</h3>
 							</div>
 						</div>
 
@@ -2203,7 +2295,7 @@ section#block-consultabeneficios {
 																		<div class="tituloGris">
 								<h2>Asignación por Prenatal y Asignación por Maternidad</h2>
 								<h3 class="cobroMes">Mes a cobrar:
-									Noviembre</h3>
+									Diciembre</h3>
 							</div>
 																											
 																		<div class="date">
@@ -2211,7 +2303,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 0 y 1</h4>
 							</div>
 							<div class="fecha">
-								<h3>12/11</h3>
+								<h3>15/12</h3>
 							</div>
 						</div>
 									
@@ -2221,7 +2313,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 2 y 3</h4>
 							</div>
 							<div class="fecha">
-								<h3>13/11</h3>
+								<h3>16/12</h3>
 							</div>
 						</div>
 									
@@ -2231,7 +2323,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 4 y 5</h4>
 							</div>
 							<div class="fecha">
-								<h3>16/11</h3>
+								<h3>17/12</h3>
 							</div>
 						</div>
 									
@@ -2241,7 +2333,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 6 y 7</h4>
 							</div>
 							<div class="fecha">
-								<h3>17/11</h3>
+								<h3>18/12</h3>
 							</div>
 						</div>
 									
@@ -2251,7 +2343,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 8 y 9</h4>
 							</div>
 							<div class="fecha">
-								<h3>18/11</h3>
+								<h3>21/12</h3>
 							</div>
 						</div>
 									
@@ -2319,7 +2411,7 @@ section#block-consultabeneficios {
 													<div class="titulo">
 								<h2>Asignaciones de pago único: Matrimonio, Adopción y Nacimiento</h2>
 								<h3 class="cobroMes">Mes a cobrar:
-									Noviembre</h3>
+									Diciembre</h3>
 							</div>
 																											
 												
@@ -2328,7 +2420,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Todos los documentos Primera Quincena</h4>
 							</div>
 							<div class="fecha">
-																	<h3>11/11 al 10/12</h3>
+																	<h3>11/12 al 12/1</h3>
 															</div>
 						</div>
 									
@@ -2340,7 +2432,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Todos los documentos Segunda Quincena</h4>
 							</div>
 							<div class="fecha">
-																	<h3>25/11 al 10/12</h3>
+																	<h3>23/12 al 12/1</h3>
 															</div>
 						</div>
 									
@@ -2407,7 +2499,7 @@ section#block-consultabeneficios {
 													<div class="tituloGris">
 								<h2>Pensiones No Contributivas</h2>
 								<h3 class="cobroMes">Mes a cobrar:
-									Noviembre</h3>
+									Diciembre</h3>
 							</div>
 																											
 												
@@ -2416,7 +2508,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 0 y 1</h4>
 							</div>
 							<div class="fecha">
-																	<h3>11/11</h3>
+																	<h3>9/12</h3>
 															</div>
 						</div>
 									
@@ -2428,7 +2520,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 2 y 3</h4>
 							</div>
 							<div class="fecha">
-																	<h3>12/11</h3>
+																	<h3>10/12</h3>
 															</div>
 						</div>
 									
@@ -2440,7 +2532,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 4 y 5</h4>
 							</div>
 							<div class="fecha">
-																	<h3>12/11</h3>
+																	<h3>11/12</h3>
 															</div>
 						</div>
 									
@@ -2452,7 +2544,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 6 y 7</h4>
 							</div>
 							<div class="fecha">
-																	<h3>12/11</h3>
+																	<h3>11/12</h3>
 															</div>
 						</div>
 									
@@ -2464,7 +2556,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 8 y 9</h4>
 							</div>
 							<div class="fecha">
-																	<h3>13/11</h3>
+																	<h3>11/12</h3>
 															</div>
 						</div>
 									
@@ -2531,7 +2623,7 @@ section#block-consultabeneficios {
 													<div class="titulo">
 								<h2>Asignaciones Familiares de Pensiones No Contributivas</h2>
 								<h3 class="cobroMes">Mes a cobrar:
-									Noviembre</h3>
+									Diciembre</h3>
 							</div>
 																											
 												
@@ -2540,7 +2632,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Todas las terminaciones de DNI</h4>
 							</div>
 							<div class="fecha">
-																	<h3>11/11 al 10/12</h3>
+																	<h3>9/12 al 12/1</h3>
 															</div>
 						</div>
 									
@@ -2608,7 +2700,7 @@ section#block-consultabeneficios {
 													<div class="tituloGris">
 								<h2>Desempleo Plan 1</h2>
 								<h3 class="cobroMes">Mes a cobrar:
-									Noviembre</h3>
+									Diciembre</h3>
 							</div>
 
 							
@@ -2619,7 +2711,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 0 y 1</h4>
 							</div>
 							<div class="fecha">
-								<h3>25/11</h3>
+								<h3>22/12</h3>
 							</div>
 						</div>
 									
@@ -2631,7 +2723,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 2 y 3</h4>
 							</div>
 							<div class="fecha">
-								<h3>26/11</h3>
+								<h3>23/12</h3>
 							</div>
 						</div>
 									
@@ -2643,7 +2735,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 4 y 5</h4>
 							</div>
 							<div class="fecha">
-								<h3>27/11</h3>
+								<h3>28/12</h3>
 							</div>
 						</div>
 									
@@ -2655,7 +2747,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 6 y 7</h4>
 							</div>
 							<div class="fecha">
-								<h3>30/11</h3>
+								<h3>29/12</h3>
 							</div>
 						</div>
 									
@@ -2667,7 +2759,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Documentos terminados en 8 y 9</h4>
 							</div>
 							<div class="fecha">
-								<h3>1/12</h3>
+								<h3>30/12</h3>
 							</div>
 						</div>
 									
@@ -2682,7 +2774,7 @@ section#block-consultabeneficios {
 																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																			<div class="titulo">
 								<h2>Desempleo Plan 2</h2>
 								<h3 class="cobroMes">Mes a cobrar:
-									Octubre</h3>
+									Noviembre</h3>
 							</div>
 																											
 
@@ -2693,7 +2785,7 @@ section#block-consultabeneficios {
 								<h4 class="h3">Todas las terminaciones de DNI</h4>
 							</div>
 							<div class="fecha">
-																	<h3>2/12 al 10/12</h3>
+																	<h3>4/1 al 12/1</h3>
 															</div>
 						</div>
 
@@ -2865,7 +2957,7 @@ section#block-consultabeneficios {
   
   
   </div>
-<div class="error valid-message-comentario"></div><input id="recaptchaResponse2" name="recaptcha_response2" data-drupal-selector="edit-recaptcha-response2" type="hidden" value="" /><input autocomplete="off" data-drupal-selector="form-hjlqtcxsefpmwelefuaft8smzmqx7ouzjvmeenhthrs" type="hidden" name="form_build_id" value="form-HJLQTcxSeFPmweLEFUaft8Smzmqx7ouzJvMeeNHThrs" /><input data-drupal-selector="edit-feedback-form" type="hidden" name="form_id" value="feedback_form" /><div data-drupal-selector="edit-actions" class="form-actions form-group js-form-wrapper form-wrapper" id="edit-actions--3"><button class="use-ajax btn-default button js-form-submit form-submit btn" data-drupal-selector="edit-submit" type="submit" id="edit-submit" name="op" value="Enviar">Enviar</button></div>
+<div class="error valid-message-comentario"></div><input id="recaptchaResponse2" name="recaptcha_response2" data-drupal-selector="edit-recaptcha-response2" type="hidden" value="" /><input autocomplete="off" data-drupal-selector="form-mu1nqrbzquhm38n5n7qud-gusejzaa8fjbjmllisgdi" type="hidden" name="form_build_id" value="form-mu1nQRbzQUhm38n5N7quD-gusEjZAa8fJBjMLLiSgdI" /><input data-drupal-selector="edit-feedback-form" type="hidden" name="form_id" value="feedback_form" /><div data-drupal-selector="edit-actions" class="form-actions form-group js-form-wrapper form-wrapper" id="edit-actions--3"><button class="use-ajax btn-default button js-form-submit form-submit btn" data-drupal-selector="edit-submit" type="submit" id="edit-submit" name="op" value="Enviar">Enviar</button></div>
 
 </form>
 </div>
