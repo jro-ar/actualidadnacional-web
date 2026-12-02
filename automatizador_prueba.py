@@ -434,7 +434,7 @@ def combinar_fuentes(nota, otra):
             "urls_extra": [otra["url"]]}
 
 
-def obtener_nota_deportes_infobae():
+def obtener_nota_deportes_infobae(excluir=()):
     print("📰 Scrapeando Infobae Deportes...")
     r = requests.get("https://www.infobae.com/deportes/", headers=HEADERS, timeout=15)
     soup = BeautifulSoup(r.text, "lxml")
@@ -444,7 +444,7 @@ def obtener_nota_deportes_infobae():
         if not href.startswith("http"):
             href = "https://www.infobae.com" + href
         if "/deportes/" not in href: continue
-        if href in vistos or href in URLS_PUBLICADAS or len(href) < 40: continue
+        if href in vistos or href in URLS_PUBLICADAS or href in excluir or len(href) < 40: continue
         if any(x in href for x in ["#", "autor", "tag", "categoria"]): continue
         vistos.add(href)
         try:
@@ -514,8 +514,8 @@ def reescribir_con_ia(nota, max_titulo=63, max_bajada=170):
 - DOS FUENTES: abajo hay DOS notas de distintos medios sobre el MISMO hecho. Escribí UNA sola nota más completa
   que integre los datos de las dos (lo que una tiene y la otra no). Si las fuentes se contradicen en un dato,
   no lo incluyas.
-- Cerrá el TEXTO con un párrafo que empiece con "Por qué importa:" explicando el contexto y qué puede cambiar,
-  usando SOLO información que esté en las fuentes (sin opiniones propias ni datos nuevos).
+- Cerrá el TEXTO con un párrafo que explique el contexto y qué puede cambiar, usando SOLO información que esté
+  en las fuentes (sin opiniones propias ni datos nuevos). No le pongas título ni etiqueta a ese párrafo.
 """
     prompt = f"""Sos un periodista argentino. Reescribi esta noticia con tus propias palabras.
 
@@ -535,6 +535,18 @@ REGLAS ESTRICTAS:
   que no está en el título (una cifra, quién, dónde o desde cuándo).
 - TEXTO: mínimo 300 palabras, varios párrafos, conserva todos los datos.
 - No copies frases textuales. No menciones medios de comunicación.
+- ESTILO (MUY IMPORTANTE: la nota NO puede parecer escrita por una IA; tiene que sonar a un redactor de diario argentino):
+  * Primer párrafo: el hecho concreto (quién, qué, cuándo, dónde) en una o dos oraciones, sin introducciones.
+  * Oraciones directas y de largo variado; muchas cortas. Un dato por oración.
+  * Atribuí con verbos simples: dijo, afirmó, explicó, sostuvo. Si en el original hay una frase textual de un protagonista,
+    usala entre comillas (eso no es copiar).
+  * PROHIBIDO usar: "cabe destacar", "cabe señalar", "es importante", "vale la pena", "en este sentido", "en ese marco",
+    "en un contexto de", "no solo... sino también", "un antes y un después", "hito", "crucial", "clave" como adjetivo,
+    "significativo", "panorama", "escenario" (salvo un escenario real), "sin duda", "en definitiva", "en resumen",
+    "por otro lado" para empezar párrafos, ni la raya (—).
+  * Nada de adjetivos grandilocuentes, listas de tres adjetivos, preguntas retóricas ni frases de cierre con moraleja
+    o especulación ("habrá que ver", "el tiempo dirá", "queda por ver").
+  * No pongas títulos, subtítulos ni etiquetas dentro del texto. No uses viñetas.
 - ORTOGRAFIA: escribí 'y' y 'o' normalmente (el sistema ya corrige solo los casos de 'e' y 'u').
 - DATOS: usá SOLO datos que estén en el original. NO inventes ni completes fechas, días, meses, años, horarios,
   cifras, nombres, cargos ni lugares. Si el original dice "el lunes" o "este domingo", escribí eso mismo,
@@ -604,8 +616,20 @@ Texto: {cuerpo_limpio[:limite_orig]}"""
     datos["texto"] = corregir_conjunciones(datos["texto"])
     titulo, bajada, datos["texto"] = revisar_ortografia(titulo, bajada, datos["texto"], max_titulo, max_bajada)
     datos["texto"] = agregar_contexto(nota, titulo, bajada, datos["texto"])
+    titulo, bajada, datos["texto"] = limpiar_marcas_ia(titulo), limpiar_marcas_ia(bajada), limpiar_marcas_ia(datos["texto"])
     print(f"  ✅ Título final ({len(titulo)} chars): {titulo}")
     return {**nota, "titulo": titulo, "bajada": bajada, "texto": datos["texto"]}
+
+
+def limpiar_marcas_ia(t):
+    """Saca marcas típicas de texto de IA sin cambiar datos: rayas largas y etiquetas tipo 'Por qué importa:'."""
+    if not t:
+        return t
+    t = re.sub(r"\s*—\s*", ", ", t)
+    t = re.sub(r"(?m)^[ \t]*(?:Por qué importa|Contexto|En resumen|En síntesis|Conclusión)[ \t]*:[ \t]*(\w)",
+               lambda m: m.group(1).upper(), t)
+    t = re.sub(r",\s*([.,;:])", r"\1", t)
+    return t
 
 
 # ── Notas diarias del dólar: ya no se publican (ese tráfico va a /dolar-hoy.aspx) ──
@@ -693,7 +717,7 @@ Texto: {texto[:3000]}"""
             return texto
         ctx = corregir_conjunciones(ctx)
         print(f"  ✅ Contexto agregado: {ctx}")
-        return texto.rstrip() + "\n\nContexto: " + ctx
+        return texto.rstrip() + "\n\n" + ctx
     except Exception as e:
         print(f"  ℹ️ Contexto no agregado ({e}); la nota sale igual.")
         return texto
@@ -1137,6 +1161,9 @@ def avisar_posts_para_x():
         print(f"⚠️ Aviso para X no enviado: {e}")
 
 
+DEPORTES_POR_CORRIDA = 2
+
+
 def ejecutar_automatizacion():
     print("=" * 55)
     print("🗞️ AUTOMATIZADOR — ActualidadNacional")
@@ -1168,9 +1195,21 @@ def ejecutar_automatizacion():
     time.sleep(3)
 
     print("\n📌 SECCIÓN DEPORTES")
-    nota_dep = obtener_nota_deportes_infobae()
-    if procesar_nota(nota_dep, session, orden=5, max_titulo=45, max_bajada=84, idx="dep"):
-        publicadas += 1
+    # 2 notas de deportes por corrida (25/11/2026): en Google, deportes trae más impresiones
+    # y clics por nota que política. Si la primera falla, la segunda no la repite.
+    vistas_dep = set()
+    for n_dep in range(1, DEPORTES_POR_CORRIDA + 1):
+        try:
+            nota_dep = obtener_nota_deportes_infobae(excluir=vistas_dep)
+        except Exception as e:
+            print(f"  ⚠️ Deportes {n_dep}: no se pudo leer Infobae Deportes ({e})")
+            break
+        if not nota_dep:
+            break
+        vistas_dep.add(nota_dep.get("url"))
+        if procesar_nota(nota_dep, session, orden=5, max_titulo=45, max_bajada=84, idx=f"dep{n_dep}"):
+            publicadas += 1
+        time.sleep(3)
 
     print(f"\n{'='*55}")
     print(f"🎉 TERMINADO: {publicadas} noticias publicadas")
