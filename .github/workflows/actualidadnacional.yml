@@ -3,39 +3,14 @@ name: Automatizador ActualidadNacional
 on:
   # Lo dispara cron-job.org cada 3 horas en punto (job "Actualizar actualidadnacional").
   # Sin horario de GitHub para no publicar doble (GitHub atrasaba y salteaba corridas).
-  # AHORRO DE CREDITO (3/12/2026, pedido de Jorge): solo se publica a las 9, 15 y 21 hs AR.
-  # Las demas ordenes de cron-job.org terminan enseguida sin usar la API de Claude.
-  # Para publicar fuera de horario: "Run workflow" y marcar "forzar".
   workflow_dispatch:
-    inputs:
-      forzar:
-        description: 'Publicar aunque no sea horario (9, 15 o 21 hs)'
-        type: boolean
-        default: false
 
 concurrency:
   group: actualidadnacional
   cancel-in-progress: false
 
 jobs:
-  control_gasto:
-    runs-on: ubuntu-latest
-    outputs:
-      correr: ${{ steps.hora.outputs.correr }}
-    steps:
-      - name: Ver si toca publicar (ahorro de credito)
-        id: hora
-        run: |
-          H=$(TZ=America/Argentina/Buenos_Aires date +%-H)
-          echo "Hora Argentina: $H"
-          case "$H" in 9|10|15|16|21|22) OK=true;; *) OK=false;; esac
-          if [ "${{ inputs.forzar }}" = "true" ]; then OK=true; fi
-          echo "correr=$OK" >> "$GITHUB_OUTPUT"
-          echo "Toca publicar: $OK (solo 9, 15 y 21 hs)"
-
   publicar:
-    needs: control_gasto
-    if: needs.control_gasto.outputs.correr == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     permissions:
