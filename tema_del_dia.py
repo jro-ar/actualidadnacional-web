@@ -71,7 +71,7 @@ Y elegí hasta DOS notas de esa lista que cuenten EXACTAMENTE el mismo hecho (la
 
 Respondé SOLO un JSON, sin nada más:
 {{"tema": número o 0 si ninguno sirve, "seccion": "politica|economia|deportes|otra", "notas": [números de nota]}}"""
-    resp = a.cliente_anthropic.messages.create(model="claude-sonnet-4-6", max_tokens=200,
+    resp = a.cliente_anthropic.messages.create(model="claude-haiku-4-5", max_tokens=200,
                                                messages=[{"role": "user", "content": prompt}])
     m = re.search(r"\{.*\}", resp.content[0].text, re.S)
     return json.loads(m.group(0)) if m else {"tema": 0}
