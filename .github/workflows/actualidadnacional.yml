@@ -55,7 +55,7 @@ jobs:
 
       - name: Ejecutar automatizador
         env:
-          TOPE_USD_DIA: "0.45"
+          TOPE_USD_DIA: "0.35"
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ACTUALIDAD_PANEL_USER: ${{ secrets.ACTUALIDAD_PANEL_USER }}
           ACTUALIDAD_PANEL_PASS: ${{ secrets.ACTUALIDAD_PANEL_PASS }}
