@@ -1,6 +1,7 @@
 import requests
 from bs4 import BeautifulSoup
 import anthropic
+import tope_gasto  # tope de gasto diario (USD) de la API
 import os, re, time, json, base64
 from datetime import datetime
 from io import BytesIO

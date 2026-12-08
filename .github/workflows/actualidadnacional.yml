@@ -3,14 +3,40 @@ name: Automatizador ActualidadNacional
 on:
   # Lo dispara cron-job.org cada 3 horas en punto (job "Actualizar actualidadnacional").
   # Sin horario de GitHub para no publicar doble (GitHub atrasaba y salteaba corridas).
+  # PRESUPUESTO (8/12/2026, pedido de Jorge: USD 30/mes entre las dos webs):
+  # solo se publica a las 9 y a las 18 hs AR; el resto de las ordenes termina enseguida.
+  # Ademas tope_gasto.py corta si en el dia se gastan mas de TOPE_USD_DIA.
+  # Para publicar fuera de horario: "Run workflow" y marcar "forzar" (igual respeta el tope).
   workflow_dispatch:
+    inputs:
+      forzar:
+        description: 'Publicar aunque no sea horario (9 o 18 hs)'
+        type: boolean
+        default: false
 
 concurrency:
   group: actualidadnacional
   cancel-in-progress: false
 
 jobs:
+  control_gasto:
+    runs-on: ubuntu-latest
+    outputs:
+      correr: ${{ steps.hora.outputs.correr }}
+    steps:
+      - name: Ver si toca publicar (presupuesto)
+        id: hora
+        run: |
+          H=$(TZ=America/Argentina/Buenos_Aires date +%-H)
+          echo "Hora Argentina: $H"
+          case "$H" in 9|10|18|19) OK=true;; *) OK=false;; esac
+          if [ "${{ inputs.forzar }}" = "true" ]; then OK=true; fi
+          echo "correr=$OK" >> "$GITHUB_OUTPUT"
+          echo "Toca publicar: $OK (solo 9 y 18 hs)"
+
   publicar:
+    needs: control_gasto
+    if: needs.control_gasto.outputs.correr == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     permissions:
@@ -29,6 +55,7 @@ jobs:
 
       - name: Ejecutar automatizador
         env:
+          TOPE_USD_DIA: "0.45"
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ACTUALIDAD_PANEL_USER: ${{ secrets.ACTUALIDAD_PANEL_USER }}
           ACTUALIDAD_PANEL_PASS: ${{ secrets.ACTUALIDAD_PANEL_PASS }}
@@ -49,6 +76,7 @@ jobs:
           git config user.email "bot@actualidadnacional.net"
           for i in 1 2 3; do
             git add publicadas.json ultima_corrida.txt
+            [ -f gasto_api.json ] && git add gasto_api.json || true
             [ -f indexnow_enviadas.json ] && git add indexnow_enviadas.json || true
             git diff --staged --quiet && break
             git commit -m "chore: registro de notas publicadas [skip ci]"
