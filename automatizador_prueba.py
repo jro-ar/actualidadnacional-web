@@ -116,7 +116,7 @@ Responde SOLO con el texto corregido, sin comillas ni explicaciones.
 
 {tipo.upper()}: {texto}"""
     resp = cliente_anthropic.messages.create(
-        model="claude-sonnet-4-6",
+        model="claude-haiku-4-5",
         max_tokens=200,
         messages=[{"role": "user", "content": prompt}]
     )
@@ -323,7 +323,7 @@ Bajada: {nota['bajada_original']}
 Respondé solo SI o NO."""
     try:
         resp = cliente_anthropic.messages.create(
-            model="claude-sonnet-4-6",
+            model="claude-haiku-4-5",
             max_tokens=5,
             messages=[{"role": "user", "content": prompt}],
         )
@@ -409,7 +409,7 @@ Bajada: {nota['bajada_original']}
 
 Respondé solo con el número, o NINGUNO si ninguno es el mismo hecho."""
     try:
-        resp = cliente_anthropic.messages.create(model="claude-sonnet-4-6", max_tokens=10,
+        resp = cliente_anthropic.messages.create(model="claude-haiku-4-5", max_tokens=10,
                                                  messages=[{"role": "user", "content": prompt}])
         m = re.search(r"\d+", resp.content[0].text)
         if not m:
@@ -566,7 +566,7 @@ Texto: {cuerpo_limpio[:limite_orig]}"""
     for intento in range(3):
         try:
             resp = cliente_anthropic.messages.create(
-                model="claude-sonnet-4-6",
+                model="claude-haiku-4-5",
                 max_tokens=3000,
                 messages=[{"role": "user", "content": prompt}]
             )
@@ -689,7 +689,7 @@ NOTA:
 Título: {titulo}
 Bajada: {bajada}
 Texto: {texto[:3500]}"""
-        resp = cliente_anthropic.messages.create(model="claude-sonnet-4-6", max_tokens=500,
+        resp = cliente_anthropic.messages.create(model="claude-haiku-4-5", max_tokens=500,
                                                  messages=[{"role": "user", "content": prompt}])
         m = re.search(r"<contexto>(.*?)</contexto>", resp.content[0].text, re.S)
         ctx = re.sub(r"\s+", " ", m.group(1)).strip() if m else ""
@@ -710,7 +710,7 @@ PÁRRAFO: {ctx}
 NOTA:
 Título: {titulo}
 Texto: {texto[:3000]}"""
-        r2 = cliente_anthropic.messages.create(model="claude-sonnet-4-6", max_tokens=5,
+        r2 = cliente_anthropic.messages.create(model="claude-haiku-4-5", max_tokens=5,
                                                messages=[{"role": "user", "content": revision}])
         if not _sin_tildes(r2.content[0].text).strip().upper().startswith("SI"):
             print(f"  ℹ️ Contexto descartado por la revisión: {ctx}")
@@ -814,7 +814,7 @@ TEXTO:
     for intento in range(3):
         try:
             resp = cliente_anthropic.messages.create(
-                model="claude-sonnet-4-6",
+                model="claude-haiku-4-5",
                 max_tokens=6000,
                 messages=[{"role": "user", "content": prompt}],
             )
@@ -902,7 +902,7 @@ TEXTO:
     for intento in range(3):
         try:
             resp = cliente_anthropic.messages.create(
-                model="claude-sonnet-4-6",
+                model="claude-haiku-4-5",
                 max_tokens=6000,
                 messages=[{"role": "user", "content": prompt}],
             )
