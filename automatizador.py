@@ -633,6 +633,8 @@ def limpiar_marcas_ia(t):
                r"Es importante (?:destacar|señalar|mencionar) que|Vale la pena (?:destacar|mencionar) que|Sin duda|En definitiva),?\s+(\w)",
                lambda m: m.group(1) + m.group(2).upper(), t)
     t = re.sub(r",\s*([.,;:])", r"\1", t)
+    # Nombres propios que la IA a veces escribe mal (se corrigen siempre)
+    t = re.sub(r"\bLibertad Avanzada\b", "Libertad Avanza", t)
     return t
 
 
