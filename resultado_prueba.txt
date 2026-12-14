@@ -1,0 +1,78 @@
+RESULTADO: PRUEBA OK
+commit probado: 89880db0b0333f061d02085661b47997daa4e2d3
+
+>> Tope de gasto activo: USD 0.50 por dia. Gastado hoy: USD 0.226
+=== 1) Revision ortografica ===
+  ✏️ Ortografía: Título: "si" → "sí" (afirmación, requiere tilde diacrítica)
+  ✏️ Ortografía: Bajada: "mantendra" → "mantendrá" (tildes en palabras agudas)
+  ✏️ Ortografía: Bajada: "segun" → "según" (tildes en palabras agudas)
+  ✏️ Ortografía: Texto: "aun" → "aún" (todavía, requiere tilde diacrítica)
+  ✏️ Ortografía: Texto: "Mas" → "Más" (cantidad, requiere tilde diacrítica)
+  ✏️ Ortografía: Texto: "el" → "él" (pronombre, requiere tilde diacrítica)
+  ✏️ Ortografía: Texto: "confirmo" → "confirmó" (tildes en palabras agudas)
+  ✏️ Ortografía: Texto: "decision" → "decisión" (tildes en palabras agudas)
+  ✏️ Ortografía: Texto: "esta" → "está" (tildes diacríticas)
+  ✏️ Título corregido: 'El gobierno de Kicillof ratificó que si se sostienen las PASO' → 'El gobierno de Kicillof ratificó que sí se sostienen las PASO'
+  ✅ Revisión ortográfica OK
+TITULO: El gobierno de Kicillof ratificó que sí se sostienen las PASO
+=== 2) Reescritura de notas REALES (politica 63/170 y deportes 45/84) ===
+📰 Scrapeando Infobae Política...
+  Encontré 4 URLs.
+  🔎 Dato corregido: Bajada: "reelección" en lugar de "segundo mandato". Texto párrafo 1: "en 2027" (omitido en reescrita). Texto párrafo 3: "se incorporó al gobierno libertario tras la victoria de Milei" (reescrita omitía detalles sobre el timing). Texto párrafo 6: "en los tiempos en que se proyectaban" reemplazado por verificación de lo que dice original. Texto último párrafo: "la Unión Europea" en lugar de "la UE".
+  ✅ Datos verificados contra el original
+  ✅ Revisión ortográfica OK
+  ℹ️ Contexto descartado por la revisión: En Argentina, los presidentes pueden ser reelectos por un período consecutivo adicional. Las elecciones presidenciales se realizan cada cuatro años y definen quién encabezará la administración nacional durante ese mandato. El debate sobre sucesiones y candidaturas presidenciales es una parte central de la vida política argentina, ya que determina el rumbo de las políticas públicas y la dirección del país.
+  ✅ Título final (60 chars): Iglesias respalda a Milei y propone a Bullrich como sucesora
+[politica] TITULO (60/63): Iglesias respalda a Milei y propone a Bullrich como sucesora
+[politica] BAJADA (143/170): El embajador argentino ante la UE sostuvo que el presidente debe buscar la reelección en 2027 y sugirió a la senadora como candidata posterior.
+[politica] TEXTO: 413 palabras
+=== 3) Deportes: 2 notas distintas por corrida ===
+📰 Scrapeando Infobae Deportes...
+  ✅ Encontré nota deportes: El saludo de Antonelli que sorprendió, el incómodo momento d
+  deportes 1: El saludo de Antonelli que sorprendió, el incómodo momento de Russell 
+  🔎 Dato corregido: Falta sigla FIA en primer párrafo. Falta "Y, obviamente," en cita de Antonelli. Falta "especialmente," y "también creo que" en comparación con primera temporada. Falta "Así que" antes de "no importa". Falta aclaración sobre posición de Verstappen en campeonato.
+  ✅ Datos verificados contra el original
+  ✏️ Ortografía: Georgia → Giorgia (corrección del nombre de la presidenta italiana)
+  ✅ Revisión ortográfica OK
+  ℹ️ Contexto descartado por la revisión: La Fórmula 1 es la máxima categoría del automovilismo mundial, regulada por la Federación Internacional del Automóvil (FIA). Cada temporada, los pilotos compiten en múltiples carreras para coronar un campeón mundial, distinción que se formaliza en una gala anual de premiación donde se reconocen los logros de todas las categorías que fiscaliza el organismo.
+  ✅ Título final (44 chars): Antonelli campeón: así fue la gala de la FIA
+[deportes1] TITULO (44/45): Antonelli campeón: así fue la gala de la FIA
+[deportes1] BAJADA (75/84): Kimi recibió su trofeo en Shanghái a los 20 años, el más joven en ganar F1.
+[deportes1] TEXTO: 535 palabras
+📰 Scrapeando Infobae Deportes...
+  ✅ Encontré nota deportes: Una pancarta con fuegos artificiales nunca antes vista en un
+  deportes 2: Una pancarta con fuegos artificiales nunca antes vista en un partido d
+  🔎 Dato corregido: Eliminado "La coordinación fue perfecta, aunque el rendimiento dentro de la cancha fue otro" (interpretación sin respaldo en original). Corregido "Cinco minutos después" por "En el quinto minuto de descuento" (dato específico del original). Eliminado "con una diferencia abismal" (interpretación no presente en original).
+  ✅ Datos verificados contra el original
+  ✅ Revisión ortográfica OK
+  ℹ️ Contexto descartado por la revisión: La Bundesliga de Austria es la máxima categoría del fútbol profesional austriaco. El campeonato se divide en dos rondas: la primera incluye a todos los equipos enfrentándose entre sí, y luego se divide en una Ronda de Campeonato para los seis primeros clasificados y una Ronda de Permanencia para los restantes. Esta estructura determina no solo quién puede pelear por el título, sino también qué equipos corren riesgo de descenso.
+  ✅ Título final (34 chars): Austria Viena: derrota 4-1 en Linz
+[deportes2] TITULO (34/45): Austria Viena: derrota 4-1 en Linz
+[deportes2] BAJADA (84/84): Los hinchas visitantes desataron una coreografía viral, pero el equipo cayó goleado.
+[deportes2] TEXTO: 359 palabras
+=== 4) Sociedad: notas distintas, reescritura completa ===
+📰 Scrapeando Infobae Sociedad...
+  ✅ Encontré nota sociedad: El Niño: una tormenta sin precedentes en Misiones obligó a e
+  sociedad 1: El Niño: una tormenta sin precedentes en Misiones obligó a evacuar a u | https://www.infobae.com/sociedad/2026/12/14/el-nino-una-tormenta-sin-precedentes-en-misiones-obligo-a-evacuar-a-unas-60-familias-y-provoco-cortes-de-puentes-rutas-e-inundaciones/
+  🔎 Dato corregido: Cambio de 60 familias por 57 familias (dato del original); cambio de "perdieron sus hogares" por "resultaron afectadas"; eliminación de "cerca de" antes de "la frontera con Corrientes"; cambio de "camino a San Ignacio" por "San Ignacio"; ajuste de bajada para incluir "No hubo muertos ni lesionados" del original
+  ✅ Datos verificados contra el original
+  ✅ Revisión ortográfica OK
+  ✅ Contexto agregado: Misiones es una provincia del nordeste argentino caracterizada por un clima subtropical húmedo, donde las tormentas intensas son fenómenos recurrentes que pueden causar inundaciones repentinas. Las lluvias extremas concentradas en pocas horas desbordan cursos de agua y generan evacuaciones preventivas de poblaciones en zonas bajas, siendo fundamental el monitoreo del Servicio Meteorológico Nacional para alertar a la población sobre eventos severos.
+  ✅ Título final (42 chars): Tormentas en Misiones: evacúan 60 familias
+[sociedad1] TITULO (42/63): Tormentas en Misiones: evacúan 60 familias
+[sociedad1] BAJADA (152/170): Las lluvias del fin de semana causaron inundaciones en varios municipios, evacuando residentes de Oberá hacia refugios sin registrar muertos ni heridos.
+[sociedad1] TEXTO: 461 palabras
+📰 Scrapeando Infobae Sociedad...
+  ✅ Encontré nota sociedad: “¿Querés que llame a una amiga y hacemos un trío?“: la insól
+  sociedad 2: “¿Querés que llame a una amiga y hacemos un trío?“: la insólita noche  | https://www.infobae.com/sociedad/policiales/2026/12/14/queres-que-llame-a-una-amiga-y-hacemos-un-trio-la-insolita-noche-con-nelly-la-jubilada-de-74-acusada-de-ser-una-viuda-negra/
+  🔎 Dato corregido: Especificación del tipo de cerveza: "dos latas de cerveza" reemplazado por "dos latas de cerveza de medio litro". Marca de auriculares: "auriculares inalámbricos" reemplazado por "auriculares inalámbricos marca JVC".
+  ✅ Datos verificados contra el original
+  ✏️ Ortografía: tablet: cambio de singular a plural (dos tablets)
+  ✏️ Ortografía: N°: se corrige a N.° (formato correcto de número ordinal abreviado)
+  ✅ Revisión ortográfica OK
+  ℹ️ Contexto descartado por los controles: Las llamadas "viudas negras" son bandas delictivas que utilizan el engaño y la seducción a través de plataformas de citas para atraer a hombres con el objetivo de robarles. Generalmente, los delincuentes recurren a drogas o alcohol para incapacitar a las víctimas antes de despojarlas de sus pertenencias. Este tipo de estafas afecta principalmente a personas mayores o vulnerables y representa un delito grave que investiguen las fuerzas de seguridad.
+  ✅ Título final (48 chars): Jubilada acusada de viuda negra cambió su relato
+[sociedad2] TITULO (48/63): Jubilada acusada de viuda negra cambió su relato
+[sociedad2] BAJADA (114/170): Nélida Juré, de 74 años, fue detenida por desvalijamiento en Parque Centenario cuatro meses después de los hechos.
+[sociedad2] TEXTO: 497 palabras
+PRUEBA OK
