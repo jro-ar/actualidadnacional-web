@@ -2,11 +2,17 @@ name: Prueba ortografia actualidadnacional (no publica)
 
 on:
   workflow_dispatch:
+  # La tarea semanal de mejoras (en la nube) sube cambios a una rama "prueba/..." y esto la prueba sola.
+  # El resultado queda en resultado_prueba.txt dentro de esa misma rama. Nunca publica nada.
+  push:
+    branches: ['prueba/**']
 
 jobs:
   probar:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -85,4 +91,16 @@ jobs:
           assert a.POLITICA_POR_CORRIDA + a.SOCIEDAD_POR_CORRIDA + 1 + a.DEPORTES_POR_CORRIDA == 9, "Cambio la cantidad de notas (gasto)"
           print("PRUEBA OK")
           PY
-          python /tmp/prueba.py
+          python /tmp/prueba.py 2>&1 | tee /tmp/prueba_log.txt
+          exit ${PIPESTATUS[0]}
+
+      - name: Guardar resultado en la rama de prueba
+        if: always() && startsWith(github.ref, 'refs/heads/prueba/')
+        env:
+          ESTADO: ${{ job.status }}
+        run: |
+          { echo "RESULTADO: $( [ "$ESTADO" = success ] && echo 'PRUEBA OK' || echo 'PRUEBA FALLO' )"; echo "commit probado: $GITHUB_SHA"; echo; tail -c 15000 /tmp/prueba_log.txt 2>/dev/null; } > resultado_prueba.txt
+          git config user.email "bot@actualidadnacional.net"; git config user.name "Prueba automatica"
+          git add resultado_prueba.txt
+          git commit -m "resultado de la prueba [skip ci]"
+          git push origin HEAD:${GITHUB_REF_NAME}
