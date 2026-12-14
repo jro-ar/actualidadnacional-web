@@ -435,16 +435,18 @@ def combinar_fuentes(nota, otra):
             "urls_extra": [otra["url"]]}
 
 
-def obtener_nota_deportes_infobae(excluir=()):
-    print("📰 Scrapeando Infobae Deportes...")
-    r = requests.get("https://www.infobae.com/deportes/", headers=HEADERS, timeout=15)
+def obtener_nota_seccion_infobae(seccion, excluir=()):
+    """Primera nota nueva (no publicada) de una sección de Infobae: 'deportes', 'sociedad', etc."""
+    print(f"📰 Scrapeando Infobae {seccion.capitalize()}...")
+    r = requests.get(f"https://www.infobae.com/{seccion}/", headers=HEADERS, timeout=15)
     soup = BeautifulSoup(r.text, "lxml")
     vistos = set()
     for a in soup.find_all("a", href=True):
         href = a["href"]
         if not href.startswith("http"):
             href = "https://www.infobae.com" + href
-        if "/deportes/" not in href: continue
+        if f"/{seccion}/" not in href: continue
+        if not re.search(r"/20\d\d/\d\d/\d\d/", href): continue  # solo notas (con fecha), no portadas de temas
         if href in vistos or href in URLS_PUBLICADAS or href in excluir or len(href) < 40: continue
         if any(x in href for x in ["#", "autor", "tag", "categoria"]): continue
         vistos.add(href)
@@ -464,7 +466,7 @@ def obtener_nota_deportes_infobae(excluir=()):
             if not parrafos: continue
             img_url = extraer_imagen_meta(soup2) or extraer_imagen_contenido(soup2)
             if not img_url: continue
-            print(f"  ✅ Encontré nota deportes: {titulo[:60]}")
+            print(f"  ✅ Encontré nota {seccion}: {titulo[:60]}")
             return {
                 "url": href,
                 "titulo_original": titulo,
@@ -474,6 +476,10 @@ def obtener_nota_deportes_infobae(excluir=()):
             }
         except: continue
     return None
+
+
+def obtener_nota_deportes_infobae(excluir=()):
+    return obtener_nota_seccion_infobae("deportes", excluir)
 
 
 def limpiar_fuente(texto):
@@ -1167,7 +1173,30 @@ def avisar_posts_para_x():
         print(f"⚠️ Aviso para X no enviado: {e}")
 
 
+# 14/12/2026 (Jorge aprobó): mismo gasto (9 notas por corrida), distinto reparto.
+# Google casi no nos muestra la política del día (la ganan los diarios grandes) y sí nos muestra
+# sociedad, servicios, curiosidades y deportes. Antes: 6 política + 1 economía + 2 deportes.
+POLITICA_POR_CORRIDA = 4
+SOCIEDAD_POR_CORRIDA = 2
 DEPORTES_POR_CORRIDA = 2
+
+
+def _notas_de_seccion(session, seccion, cantidad, orden, max_titulo, max_bajada, etiqueta):
+    """Publica hasta `cantidad` notas nuevas de una sección de Infobae. Nunca repite."""
+    hechas, vistas = 0, set()
+    for n in range(1, cantidad + 1):
+        try:
+            nota = obtener_nota_seccion_infobae(seccion, excluir=vistas)
+        except Exception as e:
+            print(f"  ⚠️ {etiqueta} {n}: no se pudo leer Infobae {seccion} ({e})")
+            break
+        if not nota:
+            break
+        vistas.add(nota.get("url"))
+        if procesar_nota(nota, session, orden=orden, max_titulo=max_titulo, max_bajada=max_bajada, idx=f"{etiqueta}{n}"):
+            hechas += 1
+        time.sleep(3)
+    return hechas
 
 
 def ejecutar_automatizacion():
@@ -1180,9 +1209,9 @@ def ejecutar_automatizacion():
     publicadas = 0
 
     print("\n📌 SECCIÓN POLÍTICA")
-    urls = obtener_noticias_infobae(6)
+    urls = obtener_noticias_infobae(6)[:POLITICA_POR_CORRIDA]
     for i, url in enumerate(urls, 1):
-        print(f"\n── Noticia política {i}/6")
+        print(f"\n── Noticia política {i}/{len(urls)}")
         nota = extraer_nota_infobae(url)
         if procesar_nota(nota, session, orden=1, max_titulo=63, max_bajada=170, idx=f"pol_{i}"):
             publicadas += 1
@@ -1194,6 +1223,10 @@ def ejecutar_automatizacion():
     except Exception as e:
         print(f"  ⚠️ Respaldo de política falló: {e}")
 
+    print("\n📌 SECCIÓN SOCIEDAD (temas que la gente busca en Google)")
+    publicadas += _notas_de_seccion(session, "sociedad", SOCIEDAD_POR_CORRIDA, orden=1,
+                                    max_titulo=63, max_bajada=170, etiqueta="soc")
+
     print("\n📌 SECCIÓN ECONOMÍA")
     nota_eco = obtener_nota_tn()
     if procesar_nota(nota_eco, session, orden=4, max_titulo=45, max_bajada=84, idx="eco"):
@@ -1201,21 +1234,8 @@ def ejecutar_automatizacion():
     time.sleep(3)
 
     print("\n📌 SECCIÓN DEPORTES")
-    # 2 notas de deportes por corrida (25/11/2026): en Google, deportes trae más impresiones
-    # y clics por nota que política. Si la primera falla, la segunda no la repite.
-    vistas_dep = set()
-    for n_dep in range(1, DEPORTES_POR_CORRIDA + 1):
-        try:
-            nota_dep = obtener_nota_deportes_infobae(excluir=vistas_dep)
-        except Exception as e:
-            print(f"  ⚠️ Deportes {n_dep}: no se pudo leer Infobae Deportes ({e})")
-            break
-        if not nota_dep:
-            break
-        vistas_dep.add(nota_dep.get("url"))
-        if procesar_nota(nota_dep, session, orden=5, max_titulo=45, max_bajada=84, idx=f"dep{n_dep}"):
-            publicadas += 1
-        time.sleep(3)
+    publicadas += _notas_de_seccion(session, "deportes", DEPORTES_POR_CORRIDA, orden=5,
+                                    max_titulo=45, max_bajada=84, etiqueta="dep")
 
     print(f"\n{'='*55}")
     print(f"🎉 TERMINADO: {publicadas} noticias publicadas")

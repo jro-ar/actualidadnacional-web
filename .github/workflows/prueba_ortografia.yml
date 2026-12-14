@@ -70,6 +70,19 @@ jobs:
                   ok_dep += 1
           assert len(vistas) == a.DEPORTES_POR_CORRIDA
           assert ok_dep >= 1, "Ninguna nota de deportes paso la reescritura"
+
+          print("=== 4) Sociedad: notas distintas, reescritura completa ===")
+          vistas_s = set(); ok_soc = 0
+          for n in range(1, a.SOCIEDAD_POR_CORRIDA + 1):
+              ns = a.obtener_nota_seccion_infobae("sociedad", excluir=vistas_s)
+              assert ns, f"No se encontro nota de sociedad {n}"
+              assert ns["url"] not in vistas_s, "Repitio la misma nota de sociedad"
+              vistas_s.add(ns["url"])
+              print(f"  sociedad {n}: {ns['titulo_original'][:70]} | {ns['url']}")
+              if probar(ns, 63, 170, f"sociedad{n}"):
+                  ok_soc += 1
+          assert ok_soc >= 1, "Ninguna nota de sociedad paso la reescritura"
+          assert a.POLITICA_POR_CORRIDA + a.SOCIEDAD_POR_CORRIDA + 1 + a.DEPORTES_POR_CORRIDA == 9, "Cambio la cantidad de notas (gasto)"
           print("PRUEBA OK")
           PY
           python /tmp/prueba.py
