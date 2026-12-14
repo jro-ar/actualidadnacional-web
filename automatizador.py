@@ -83,6 +83,13 @@ def cortar_texto(texto, max_chars):
     if len(texto) <= max_chars:
         return texto
     cortado = texto[:max_chars].rsplit(' ', 1)[0]
+    # 14/12/2026: si el corte deja una frase a medias ("…con fuegos, pero el equipo"),
+    # se corta en el último punto o coma, siempre que quede al menos la mitad del texto.
+    for sep in ('. ', '; ', ', ', ': '):
+        pos = cortado.rfind(sep)
+        if pos >= len(cortado) * 0.5:
+            cortado = cortado[:pos]
+            break
     # Eliminar palabras malas del final en loop hasta encontrar un cierre válido
     for _ in range(20):  # máximo 20 iteraciones para no loop infinito
         partes = cortado.rsplit(' ', 1)
