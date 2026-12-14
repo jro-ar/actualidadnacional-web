@@ -1,0 +1,77 @@
+RESULTADO: PRUEBA OK
+commit probado: 0de07467c0aae0e9e0590dfe2090999d34718951
+
+>> Tope de gasto activo: USD 0.50 por dia. Gastado hoy: USD 0.226
+=== 1) Revision ortografica ===
+  ✏️ Ortografía: Título: "si" debe ser "sí" (afirmación)
+  ✏️ Ortografía: Bajada: "mantendra" debe ser "mantendrá" (tilde en palabra aguda); "segun" debe ser "según" (tilde en palabra grave)
+  ✏️ Ortografía: Texto: "aun" debe ser "aún" (todavía); "Mas" debe ser "Más" (cantidad); "el" debe ser "él" (pronombre); "confirmo" debe ser "confirmó" (tilde en palabra aguda); "decision" debe ser "decisión" (tilde en palabra aguda); "esta" debe ser "está" (tilde diacrítica)
+  ✏️ Título corregido: 'El gobierno de Kicillof ratificó que si se sostienen las PASO' → 'El gobierno de Kicillof ratificó que sí se sostienen las PASO'
+  ✅ Revisión ortográfica OK
+TITULO: El gobierno de Kicillof ratificó que sí se sostienen las PASO
+=== 2) Reescritura de notas REALES (politica 63/170 y deportes 45/84) ===
+📰 Scrapeando Infobae Política...
+  Encontré 4 URLs.
+  🔎 Dato corregido: Cambio de "el sábado 12 de diciembre" por fecha sin especificar en segundo párrafo; cambio de "en mayo de este año" por fecha exacta "el 28 de mayo"; cambio de "rubricada" por "firmada"; cambio de "el lunes" por "este lunes"; cambio de comunicado presidencial sin fecha por "fechado el sábado 12 de diciembre"
+  ✅ Datos verificados contra el original
+  ✏️ Ortografía: Resolución Conjunta 6/2024 (en lugar de 6/2026)
+  ✅ Revisión ortográfica OK
+  ℹ️ Contexto descartado por la revisión: El registro nacional de terrorismo es un listado oficial que clasifica a organizaciones como grupos terroristas, lo que permite aplicarles sanciones, congelamiento de activos y restricciones legales. Esta designación tiene consecuencias jurídicas y diplomáticas importantes, ya que afecta las relaciones internacionales y puede justificar medidas coercitivas contra las bandas y sus operaciones en el territorio nacional.
+  ✅ Título final (50 chars): Milei declara terroristas a ocho bandas criminales
+[politica] TITULO (50/63): Milei declara terroristas a ocho bandas criminales
+[politica] BAJADA (156/170): El gobierno incluyó a la Mara Salvatrucha y narcocarteles brasileños en el registro de terrorismo por sus operaciones en Argentina y vínculos con Hezbollah.
+[politica] TEXTO: 482 palabras
+=== 3) Deportes: 2 notas distintas por corrida ===
+📰 Scrapeando Infobae Deportes...
+  ✅ Encontré nota deportes: El saludo de Antonelli que sorprendió, el incómodo momento d
+  deportes 1: El saludo de Antonelli que sorprendió, el incómodo momento de Russell 
+  🔎 Dato corregido: Agregada "de la temporada 2026" en primer párrafo. Agregada "y fuera de la pista" en párrafo de comparación con primera temporada. Expandido el discurso de Antonelli sobre Meloni con la frase completa del original que faltaba. Cambio de "en eso" a "en eso" (sin cambio necesario, pero verificado).
+  ✅ Datos verificados contra el original
+  ✏️ Ortografía: Georgia Meloni → Giorgia Meloni (nombre propio correcto)
+  ✏️ Ortografía: Circo Massimo → Circo Máximo (término italiano con tilde según normas RAE)
+  ✅ Revisión ortográfica OK
+  ℹ️ Contexto descartado por la revisión: La Fórmula 1 es la categoría más prestigiosa del automovilismo mundial, donde los mejores pilotos compiten en circuitos de todo el globo durante una temporada que culmina con la coronación de un campeón. La FIA (Federación Internacional del Automóvil) es el organismo que rige todas las competiciones automovilísticas internacionales y organiza anualmente una gala de premiación para reconocer a los ganadores de las distintas categorías que supervisa.
+  ✅ Título final (40 chars): Antonelli gana el campeonato en Shanghái
+[deportes1] TITULO (40/45): Antonelli gana el campeonato en Shanghái
+[deportes1] BAJADA (79/84): El piloto italiano de Mercedes ganó el trofeo mundial con 20 años, el más joven
+[deportes1] TEXTO: 528 palabras
+📰 Scrapeando Infobae Deportes...
+  ✅ Encontré nota deportes: Una pancarta con fuegos artificiales nunca antes vista en un
+  deportes 2: Una pancarta con fuegos artificiales nunca antes vista en un partido d
+  🔎 Dato corregido: Moses Usorami corregido a Moses Usorano
+  ✅ Datos verificados contra el original
+  ✅ Revisión ortográfica OK
+  ℹ️ Contexto descartado por los controles: La Bundesliga de Austria es la máxima categoría del fútbol austriaco. Durante la temporada, los equipos disputan una fase regular que luego se divide en dos rondas según su posición: la Ronda de Campeonato, para los mejores clasificados, y la Ronda de Permanencia, para los equipos en la zona baja. Esta estructura define tanto las posibilidades de titularse campeón como la lucha por evitar descensos.
+  ✅ Título final (42 chars): Austria Viena cae 4-1 con pirotecnia viral
+[deportes2] TITULO (42/45): Austria Viena cae 4-1 con pirotecnia viral
+[deportes2] BAJADA (77/84): Los hinchas visitantes viralizaron una coreografía con fuegos, pero el equipo
+[deportes2] TEXTO: 409 palabras
+=== 4) Sociedad: notas distintas, reescritura completa ===
+📰 Scrapeando Infobae Sociedad...
+  ✅ Encontré nota sociedad: El Niño: una tormenta sin precedentes en Misiones obligó a e
+  sociedad 1: El Niño: una tormenta sin precedentes en Misiones obligó a evacuar a u | https://www.infobae.com/sociedad/2026/12/14/el-nino-una-tormenta-sin-precedentes-en-misiones-obligo-a-evacuar-a-unas-60-familias-y-provoco-cortes-de-puentes-rutas-e-inundaciones/
+  🔎 Dato corregido: Título: cambié "60" por "57" familias según el original. Bajada: cambié "El fenómeno del Niño causó lluvias de 200 mm e inundaciones graves en rutas y puentes de Oberá" por texto que no invente detalles del original. Texto: eliminé párrafo sobre confirmación de no muertos ni heridos, que no estaba en el original.
+  🔎 Título corregido: 'Tormentas en Misiones evacúan 60 familias' → 'Tormentas en Misiones evacúan 57 familias'
+  ✅ Datos verificados contra el original
+  ✏️ Ortografía: Bajada: "No hubo muertos ni lesionados pero sí daños" → "No hubo muertos ni lesionados, pero sí daños" (se agrega coma antes de "pero").
+  ✏️ Ortografía: Texto, párrafo 2: "Posadas en el centro-sur" → "Posadas, en el centro-sur" (se agrega coma).
+  ✏️ Ortografía: Texto, párrafo 2: "municipales mientras que el resto" → "municipales, mientras que el resto" (se agrega coma).
+  ✅ Revisión ortográfica OK
+  ℹ️ Contexto descartado por los controles: Misiones es una provincia del noreste argentino caracterizada por un clima subtropical húmedo que la hace propensa a precipitaciones intensas, especialmente durante ciertos períodos del año. Estas tormentas pueden generar inundaciones rápidas que afectan particularmente a las zonas bajas y barrios con viviendas precarias, donde las familias corren mayor riesgo ante el desborde de arroyos y la falta de infraestructura de drenaje adecuada. Las evacuaciones preventivas son medidas de protección civil que buscan resguardar a la población antes de que se produzcan daños mayores.
+  ✅ Título final (41 chars): Tormentas en Misiones evacúan 57 familias
+[sociedad1] TITULO (41/63): Tormentas en Misiones evacúan 57 familias
+[sociedad1] BAJADA (138/170): Las intensas lluvias causaron inundaciones graves en rutas y puentes. No hubo muertos ni lesionados, pero sí daños materiales de gravedad.
+[sociedad1] TEXTO: 333 palabras
+📰 Scrapeando Infobae Sociedad...
+  ✅ Encontré nota sociedad: “¿Querés que llame a una amiga y hacemos un trío?“: la insól
+  sociedad 2: “¿Querés que llame a una amiga y hacemos un trío?“: la insólita noche  | https://www.infobae.com/sociedad/policiales/2026/12/14/queres-que-llame-a-una-amiga-y-hacemos-un-trio-la-insolita-noche-con-nelly-la-jubilada-de-74-acusada-de-ser-una-viuda-negra/
+  🔎 Dato corregido: Agregado "reconocido profesional en el área de la comunicación" / Corregido "inquilina en una pensión de Avellaneda" / Corregido "dos latas de cerveza de medio litro" / Corregido "sabor dulce en su boca" / Agregado "incluso el juego de llaves" / Agregado "marca" antes de Xiaomi y JVC / Agregado "notebook" a computadora HP / Agregado horario 13:41 / Agregado "dos trabajos" / Corregido "porque estaba de vacaciones" / Reemplazado "datos de identificación" por "datos identificatorios" / Aclaración: se removió la interpretación sobre "viuda negra" como banda dedicada en párrafo inicial
+  ✅ Datos verificados contra el original
+  ✏️ Ortografía: Fiscalía N.° 30 (cambio de "N°" a "N.°" según norma RAE)
+  ✅ Revisión ortográfica OK
+  ℹ️ Contexto descartado por los controles: Los robos mediante la técnica conocida como "viuda negra" son delitos que implican el uso de engaño y sedución para atraer a víctimas, generalmente a través de plataformas de citas. Una vez ganada la confianza, se busca someterlas bajo el efecto de drogas o alcohol para sustraerles sus pertenencias. Este tipo de delitos afecta la seguridad de las personas y requiere investigaciones complejas que dependen en gran medida del testimonio de las víctimas.
+  ✅ Título final (58 chars): Jubilada de 74 años detenida por robo en Parque Centenario
+[sociedad2] TITULO (58/63): Jubilada de 74 años detenida por robo en Parque Centenario
+[sociedad2] BAJADA (133/170): Nélida Juré fue arrestada acusada de robar a un hombre junto a Paula Gaitán. La víctima tardó meses en denunciar y cambió su versión.
+[sociedad2] TEXTO: 599 palabras
+PRUEBA OK
