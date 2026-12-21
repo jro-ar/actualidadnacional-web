@@ -116,6 +116,7 @@ Reescribilo MÁS CORTO con MÁXIMO {max_chars} caracteres.
 OBLIGATORIO: debe ser una oración COMPLETA que termine en un SUSTANTIVO o VERBO.
 PROHIBIDO terminar con artículos (el, la, los), preposiciones (de, en, por, con),
 pronombres posesivos (su, mi, tu) ni adjetivos sin su sustantivo (propio, mismo, nuevo, etc.).
+Si nombra a una persona con nombre y apellido, conservá los dos. No agregues datos.
 
 Ejemplo MALO: "La izquierda busca capitalizar el descontento pero enfrenta su propio"  ← incompleto
 Ejemplo BUENO: "La izquierda no puede capitalizar el descontento"  ← completo
@@ -518,7 +519,9 @@ def reescribir_con_ia(nota, max_titulo=63, max_bajada=170):
     cuerpo_limpio = limpiar_fuente(nota['cuerpo_original'])
     # Buffer ampliado: pedimos un límite MÁS ESTRICTO a Claude
     # para que el resultado tenga más margen y no llegue al tope
-    limite_titulo = max_titulo - 20  # política: 43, eco/dep: 25
+    # 21/12/2026: el título usaba un margen de 20 (eco/dep quedaban en 25 caracteres) y no entraban
+    # el nombre completo ni lo que pasó, que es lo que la gente busca. El tope del sitio no cambia.
+    limite_titulo = max_titulo - 8  # política/sociedad: 55, eco/dep: 37
     limite_bajada = max_bajada - 20  # política: 150, eco/dep: 64
 
     limite_orig = nota.get("limite_original", 4000)
@@ -540,11 +543,13 @@ REGLAS ESTRICTAS:
   pronombres posesivos (su, mi, tu, nuestro), adjetivos sin sustantivo (propio, mismo, nuevo, gran, etc.).
   Ejemplo MALO: "La oposición busca unidad pero enfrenta su propio"  ← incompleto, falta sustantivo
   Ejemplo BUENO: "La oposición busca unidad pero no logra acuerdo"  ← completo
-  PARA GOOGLE: nombrá al protagonista (nombre y apellido si es una persona conocida) y el tema concreto,
-  con las palabras que la gente escribiría en Google (ej.: dólar blue, jubilaciones, aumento, Milei, Kicillof).
+  PARA GOOGLE: poné nombre y apellido del protagonista (o el nombre completo del club, organismo o lugar)
+  y qué pasó, con las palabras simples que la gente escribiría en Google. Usá solo nombres que estén en el original.
+  Si el original explica qué le pasó a alguien, cómo funciona, cuándo es o quiénes cobran, el título puede
+  decirlo así ("Qué le pasó a...", "Cómo funciona..."), siempre que la nota lo responda. Sin intriga ni exageración.
   El título se tiene que entender solo, con una lectura, sin jerga, metáforas ni fechas sueltas.
-  Ejemplo MALO: "Tipos de dólar en Argentina"  ← genérico, nadie lo busca así
-  Ejemplo BUENO: "Dólar blue: a cuánto cerró hoy"  ← concreto y buscable
+  Ejemplo MALO: "Pérez sufrió un duro golpe"  ← no se sabe quién es ni qué pasó
+  Ejemplo BUENO: "Qué le pasó a Juan Pérez en la final"  ← nombre completo y hecho buscable
 - BAJADA: MÁXIMO {limite_bajada} caracteres. Frase completa con sentido. Tiene que sumar el dato más importante
   que no está en el título (una cifra, quién, dónde o desde cuándo).
 - TEXTO: mínimo 300 palabras, varios párrafos, conserva todos los datos.
