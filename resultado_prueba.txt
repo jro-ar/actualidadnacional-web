@@ -1,0 +1,72 @@
+RESULTADO: PRUEBA OK
+commit probado: 18d0a072f8f1a5ad17fab7725c5da48d35e0b3df
+
+>> Tope de gasto activo: USD 0.50 por dia. Gastado hoy: USD 0.210
+=== 1) Revision ortografica ===
+  ✏️ Ortografía: Título: "si" debe tildarse como "sí" (afirmación)
+  ✏️ Ortografía: Bajada: "mantendra" debe ser "mantendrá" (tildes en agudas); "segun" debe ser "según" (tildes en agudas)
+  ✏️ Ortografía: Texto: "aun" debe ser "aún" (todavía); "Mas" debe ser "Más" (cantidad); "el" debe ser "él" (pronombre); "confirmo" debe ser "confirmó" (tildes en agudas); "decision" debe ser "decisión" (tildes en agudas); "esta" debe ser "está" (tildes diacríticas)
+  ✏️ Título corregido: 'El gobierno de Kicillof ratificó que si se sostienen las PASO' → 'El gobierno de Kicillof ratificó que sí se sostienen las PASO'
+  ✅ Revisión ortográfica OK
+TITULO: El gobierno de Kicillof ratificó que sí se sostienen las PASO
+=== 2) Reescritura de notas REALES (politica 63/170 y deportes 45/84) ===
+📰 Scrapeando Infobae Política...
+  Encontré 6 URLs.
+  🔎 Dato corregido: Bajada reemplazada por original; "madrguada" corregido a "madrugada"; "publciaron" corregido a "publicaron"; "Boletín Oficialsiete" corregido a "Boletín Oficial siete"; "promulgadasde" corregido a "promulgadas de"; "laLey" corregido a "la Ley"; "laprevención" corregido a "la prevención"; "laludopatía" corregido a "la ludopatía"; "laLey" corregido a "la Ley"; "Quedanvedadas" corregido a "Quedan vedadas"; "medidas" mantenidas (original dice "promociones"); "elpatrocinio" corregido a "el patrocinio"; "implementarSistemas" corregido a "implementar Sistemas"; "deberánmostrar" corregido a "deberán mostrar"; "delRegistro" corregido a "del Registro"; "leyexcluye" corregido a "ley excluye"; "créditoy" corregido a "crédito y"; "juecespodrán" corregido a "jueces podrán"; "LaLey" corregido a "La Ley"; "laalícuota" corregido a "la alícuota"; "derivadosde" corregido a "derivados de"; "depanadería" corregido a "de panadería"; "laLey" corregido a "la Ley"; "delChaco" corregido a "del Chaco"; "deberádestiarse" corregido a "deberá destinarse"; "operarel" corregido a "operar el"
+  🔎 Título corregido: 'Prohíben publicidad de apuestas online y exigen controles' → 'Prohíben publicidad de apuestas online y exigen controles'
+  ✅ Datos verificados contra el original
+  ✅ Revisión ortográfica OK
+  ℹ️ Contexto descartado por la revisión: Las apuestas online son plataformas de juego por internet donde las personas hacen apuestas de dinero en eventos deportivos, juegos de azar u otros entretenimientos. La ludopatía, o adicción al juego, es un trastorno que afecta la salud mental y financiera de quienes la padecen, con particular impacto en menores de edad y sectores vulnerables. Por eso, los gobiernos establecen regulaciones para proteger a la población y controlar estas prácticas.
+  ✅ Título final (57 chars): Prohíben publicidad de apuestas online y exigen controles
+[politica] TITULO (57/63): Prohíben publicidad de apuestas online y exigen controles
+[politica] BAJADA (112/170): Esta madrugada se promulgaron siete leyes que regulan apuestas online, modifican el IVA en derivados de mandioca
+[politica] TEXTO: 589 palabras
+=== 3) Deportes: 2 notas distintas por corrida ===
+📰 Scrapeando Infobae Deportes...
+  ✅ Encontré nota deportes: “Nunca pensé que iba a llegar este día”: el emotivo discurso
+  deportes 1: “Nunca pensé que iba a llegar este día”: el emotivo discurso de Carlos
+  🔎 Dato corregido: Bajada: "esposa" reemplazado por "mujer" (dice "mujer" en original); Se eliminó "el lunes" (no figura en original); Se reemplazó "González" por "Cristian "Kily" González" para coincidir con el original.
+  ✅ Datos verificados contra el original
+  ✏️ Ortografía: Línea 23 (segundo párrafo de diálogos): "Nunca me va alcanzar" → "Nunca me va a alcanzar"
+  ✅ Revisión ortográfica OK
+  ℹ️ Contexto descartado por la revisión: La Bombonera es el estadio de Boca Juniors, uno de los clubes más importantes de Argentina y de América Latina. Los partidos de despedida son encuentros especiales que organizan los clubes para homenajear a jugadores que terminan sus carreras profesionales, permitiendo que los hinchas se despidan de sus ídolos en el campo de juego.
+  ✅ Título final (40 chars): Carlos Tevez se despidió en La Bombonera
+[deportes1] TITULO (40/45): Carlos Tevez se despidió en La Bombonera
+[deportes1] BAJADA (78/84): El Apache jugó su partido de adiós ante 55 mil hinchas y agradeció a su mujer.
+[deportes1] TEXTO: 471 palabras
+📰 Scrapeando Infobae Deportes...
+  ✅ Encontré nota deportes: La decisión que tomó Chelsea con Garnacho de cara al próximo
+  deportes 2: La decisión que tomó Chelsea con Garnacho de cara al próximo mercado d
+  🔎 Dato corregido: Faltaba en bajada el final "tras sus pocas"; Se omitió en párrafo 2 la segunda cita textual completa de Alonso; Faltaba especificar "The Sun" como fuente en párrafo sobre obligación de compra
+  ✅ Datos verificados contra el original
+  ✅ Revisión ortográfica OK
+  ℹ️ Contexto descartado por los controles: El préstamo es una modalidad de transferencia temporal mediante la cual un club cede a un jugador a otro equipo por un período determinado, manteniendo sus derechos de propiedad. Esta práctica es común en el fútbol profesional y permite que los futbolistas ganen experiencia o que los clubes ajusten sus plantillas sin realizar desembolsos permanentes. Los préstamos pueden incluir cláusulas especiales, como obligaciones de compra condicionadas al cumplimiento de ciertos requisitos deportivos.
+  ✅ Título final (37 chars): Chelsea no traerá a Garnacho en enero
+[deportes2] TITULO (37/45): Chelsea no traerá a Garnacho en enero
+[deportes2] BAJADA (66/84): Xabi Alonso descartó rescatar al extremo argentino del Aston Villa
+[deportes2] TEXTO: 537 palabras
+=== 4) Sociedad: notas distintas, reescritura completa ===
+📰 Scrapeando Infobae Sociedad...
+  ✅ Encontré nota sociedad: Pinamar prohíbe instalar gazebos en sus playas: en qué secto
+  sociedad 1: Pinamar prohíbe instalar gazebos en sus playas: en qué sectores rige l | https://www.infobae.com/sociedad/2026/12/21/pinamar-prohibe-instalar-gazebos-en-sus-playas-en-que-sectores-rige-la-medida-y-que-alternativas-tendran-los-turistas/
+  🔎 Dato corregido: Bajada: cambio "prohíbe" por "impide colocar toldos estructurales portátiles" según original. Texto párrafo 6: cambio "integrante de la asociación" por "e integrante de la entidad" según original. Texto párrafo 10: cambio "representantes de Fuerza Patria" por "representantes de los bloques de Fuerza Patria" según original.
+  ✅ Datos verificados contra el original
+  ✅ Revisión ortográfica OK
+  ℹ️ Contexto descartado por la revisión: Los balnearios privados en las ciudades costeras operan bajo un sistema de concesión municipal, donde empresarios arriendan sectores de playa pública para ofrecer servicios de sombrillas, reposeras y otros beneficios a sus clientes. Las ordenanzas municipales regulan cómo se utiliza el espacio público en las playas para equilibrar el acceso de todos los turistas con la viabilidad de estos negocios y la seguridad de los bañistas.
+  ✅ Título final (52 chars): Pinamar prohíbe gazebos frente a balnearios privados
+[sociedad1] TITULO (52/63): Pinamar prohíbe gazebos frente a balnearios privados
+[sociedad1] BAJADA (132/170): El Concejo Deliberante aprobó una ordenanza que impide colocar toldos estructurales portátiles frente a los balnearios concesionados
+[sociedad1] TEXTO: 373 palabras
+📰 Scrapeando Infobae Sociedad...
+  ✅ Encontré nota sociedad: El Gobierno definió los asuetos de las Fiestas de fin de año
+  sociedad 2: El Gobierno definió los asuetos de las Fiestas de fin de año: quiénes  | https://www.infobae.com/sociedad/2026/12/21/el-gobierno-definio-los-asuetos-de-las-fiestas-quienes-tendran-dos-fines-de-semana-largo-antes-de-que-termine-el-ano/
+  🔎 Dato corregido: Se agregó la fecha de publicación "El decreto fue publicado el 21 de diciembre, aunque lleva fecha del 18 de diciembre de 2026." que faltaba. Se cambió "sector turístico del país" por "sector turístico de la República Argentina". Se cambió "bancos y entidades financieras" por "instituciones bancarias y entidades financieras".
+  ✅ Datos verificados contra el original
+  ✏️ Ortografía: 1º en lugar de 1° (formato de números ordinales según RAE)
+  ✅ Revisión ortográfica OK
+  ✅ Contexto agregado: El asueto administrativo es un día libre otorgado por la administración pública a su personal, diferente de los feriados nacionales. Esta medida permite que los empleados estatales se ausenten de sus tareas en fechas específicas, aunque los organismos deben garantizar que los servicios esenciales continúen funcionando normalmente.
+  ✅ Título final (46 chars): Gobierno otorga asueto el 24 y 31 de diciembre
+[sociedad2] TITULO (46/63): Gobierno otorga asueto el 24 y 31 de diciembre
+[sociedad2] BAJADA (144/170): El Ejecutivo formalizó dos días libres para la administración nacional en vísperas de Navidad y Año Nuevo, aunque los bancos quedaron excluidos.
+[sociedad2] TEXTO: 494 palabras
+PRUEBA OK
