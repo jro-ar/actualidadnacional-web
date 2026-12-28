@@ -1,0 +1,91 @@
+RESULTADO: PRUEBA OK
+commit probado: faaf39bb6893efca3c2d7e8bfc9e0b73f55456db
+
+>> Tope de gasto activo: USD 0.50 por dia. Gastado hoy: USD 0.230
+=== 0) Cortes sin frases a medias ===
+  corte: Jerome D'Ambrosio podría ocupar el puesto que Fred Vasseur lideró
+=== 1) Revision ortografica ===
+  ✏️ Ortografía: Título: "si" debe ser "sí" (afirmación)
+  ✏️ Ortografía: Bajada: "mantendra" debe ser "mantendrá" (tilde en palabra aguda); "segun" debe ser "según" (tilde en palabra grave)
+  ✏️ Ortografía: Texto: "aun" debe ser "aún" (todavía); "Mas" debe ser "Más" (cantidad); "el" debe ser "él" (pronombre); "confirmo" debe ser "confirmó" (tilde en palabra aguda); "decision" debe ser "decisión" (tilde en palabra aguda)
+  ✏️ Título corregido: 'El gobierno de Kicillof ratificó que si se sostienen las PASO' → 'El gobierno de Kicillof ratificó que sí se sostienen las PASO'
+  ✅ Revisión ortográfica OK
+TITULO: El gobierno de Kicillof ratificó que sí se sostienen las PASO
+=== 2) Reescritura de notas REALES (politica 63/170 y deportes 45/84) ===
+📰 Scrapeando Infobae Política...
+  Encontré 6 URLs.
+  🔎 Dato corregido: Título incompleto: faltaba "y cuestionó a Trump por su ofensiva contra la dictadura". Bajada incompleta: faltaba mencionar "sin mencionar la persecución de opositores ni la falta de libertades democráticas. El contrapunto con Milei y la declaración que difundió el PJ antes de la acción militar". Falta en texto: párrafo final sobre el pronunciamiento del PJ antes de la acción militar. Se agregó información sobre "días antes" que no estaba en el original ("el domingo"). Se omitió que era "titular del Partido Justicialista".
+  🔎 Título corregido: 'Cristina Kirchner condenó la operación militar estadounidense' → 'Cristina Kirchner condenó la operación militar estadounidense'
+  ✅ Datos verificados contra el original
+  ✏️ Ortografía: Cambio de "Derecho Internacional" a "derecho internacional" (mayúscula innecesaria). Cambio de "EEUU" a "EE.UU." (formato correcto de sigla). Cambio de "Derecho Internacional" a "derecho internacional" (mayúscula innecesaria en segunda aparición).
+  ✅ Revisión ortográfica OK
+  ℹ️ Contexto descartado por la revisión: Cuba ha estado bajo un embargo comercial impuesto por Estados Unidos durante décadas, lo que ha generado una profunda crisis económica en la isla. Las relaciones entre Washington y La Habana han sido históricamente conflictivas, con divergencias sobre cuestiones de seguridad regional y derechos humanos que periódicamente escalan a tensiones diplomáticas y militares.
+  ✅ Título final (61 chars): Cristina Kirchner condenó la operación militar estadounidense
+[politica] TITULO (61/63): Cristina Kirchner condenó la operación militar estadounidense
+[politica] BAJADA (159/170): La ex presidenta responsabilizó a Washington por la crisis y cuestionó a Trump. El contrapunto con Milei. El próximo viernes cumplirán 68 años de la dictadura.
+[politica] TEXTO: 559 palabras
+=== 3) Deportes: 2 notas distintas por corrida ===
+📰 Scrapeando Infobae Deportes...
+  ✅ Encontré nota deportes: No juega hace 17 meses, fue una promesa de la selección juve
+  deportes 1: No juega hace 17 meses, fue una promesa de la selección juvenil y refo
+  🔎 Dato corregido: Bajada reescrita incompleta: reemplazada por la del original. / "Comodohvando" era error tipográfico: reemplazado por "institución patagónica" según contexto original. / "enero de 2026" corregido a "enero de este año" para coherencia con que hoy es 28 de diciembre de 2026.
+  ✅ Datos verificados contra el original
+  ✅ Revisión ortográfica OK
+  ℹ️ Contexto descartado por la revisión: La Liga Profesional es la máxima categoría del fútbol argentino, donde compiten los mejores equipos del país. Cuando un club asciende desde divisiones inferiores, necesita reforzar su plantel con jugadores de experiencia para competir al nivel de la élite. Las contrataciones de futbolistas libres, sin equipo, son una opción común para armar equipos competitivos.
+  ✅ Título final (45 chars): Fernando Valenzuela fichó en Deportivo Madryn
+[deportes1] TITULO (45/45): Fernando Valenzuela fichó en Deportivo Madryn
+[deportes1] BAJADA (82/84): El delantero firma con el club recién ascendido tras permanecer libre durante 2026
+[deportes1] TEXTO: 367 palabras
+📰 Scrapeando Infobae Deportes...
+  ✅ Encontré nota deportes: La contundente frase de un directivo de Fiorentina sobre el 
+  deportes 2: La contundente frase de un directivo de Fiorentina sobre el futuro de 
+  🔎 Dato corregido: Cambio de "Radio Anch'io Sport" por "entrevista radial"; cambio de "mediocampista" por "volante" en párrafo 1; cambio de nombre del entrenador "Paolo Vanoli" por solo "Vanoli" en párrafo 7
+  ✅ Datos verificados contra el original
+  ✏️ Ortografía: Título: "Mastantuono" debe reemplazar a "a Mastantuono"
+  ✅ Revisión ortográfica OK
+  ✅ Contexto agregado: El préstamo es una modalidad de transferencia temporal en el fútbol donde un club cede a un jugador a otro equipo por una temporada o más, manteniendo sus derechos federativos. Esta práctica es común para que futbolistas jóvenes ganen experiencia en otros campeonatos o para que equipos refuercen sus plantillas sin realizar inversiones permanentes.
+  ✅ Título final (33 chars): Paratici condiciona a Mastantuono
+[deportes2] TITULO (33/45): Paratici condiciona a Mastantuono
+[deportes2] BAJADA (74/84): El director deportivo de Fiorentina confirmó negociaciones con Real Madrid
+[deportes2] TEXTO: 587 palabras
+📰 Scrapeando Infobae Deportes...
+  ✅ Encontré nota deportes: El emblema del hockey argentino Carlos Retegui confirmó que 
+  deportes 3: El emblema del hockey argentino Carlos Retegui confirmó que tiene cánc
+  🔎 Dato corregido: Bajada reescrita incompleta: faltaba mencionar que comunicó la noticia por redes sociales. / Texto: restaurado párrafo de hija Micaela con detalle de San Fernando y que juega hockey. / Texto: restaurado párrafo con detalle de Luciana Aymar en el mundial 2010. / Texto: restaurado párrafo de trayectoria política con Frente para la Victoria y Horacio Rodríguez Larreta. / Título original tenía 76 caracteres, se acortó a 45 según regla.
+  ✅ Datos verificados contra el original
+  ✏️ Ortografía: 1. "prueba de resistencias" cambió a "prueba de resistencia" (concordancia: singular)
+  ✏️ Ortografía: 2. "SALUD" cambió a "salud" (mayúscula innecesaria)
+  ✅ Revisión ortográfica OK
+  ℹ️ Contexto descartado por la revisión: El cáncer es una enfermedad en la que células del cuerpo comienzan a crecer de manera descontrolada, formando tumores que pueden afectar diferentes órganos. Se trata de una patología que impacta tanto en la salud individual como en la vida cotidiana de quienes la padecen y sus familias.
+  ✅ Título final (40 chars): Carlos Retegui confirmó que tiene cáncer
+[deportes3] TITULO (40/45): Carlos Retegui confirmó que tiene cáncer
+[deportes3] BAJADA (79/84): A los 57 años, el histórico entrenador reveló su diagnóstico en redes sociales.
+[deportes3] TEXTO: 680 palabras
+=== 4) Sociedad: notas distintas, reescritura completa ===
+📰 Scrapeando Infobae Sociedad...
+  ✅ Encontré nota sociedad: Alerta por riesgo de derrumbe de una pared del colegio Guido
+  sociedad 1: Alerta por riesgo de derrumbe de una pared del colegio Guido Spano en  | https://www.infobae.com/sociedad/2026/12/28/alerta-por-riesgo-de-derrumbe-de-una-pared-del-colegio-guido-spano-en-recoleta/
+  🔎 Dato corregido: Línea 5: se reemplazó "se desprendió parcialmente y corre" por "corre" para mantener el original que dice que corre riesgo de derrumbarse. Línea 10: se reemplazó "suspendió" por "suspendió de manera preventiva" para coincidir con el original. Línea 20: se agregó la fecha completa "el 10 de octubre de 1922" que faltaba. Línea 28: se agregó "dependiente de la Subsecretaría de Trabajo y Empleo del Ministerio de Justicia porteño" que figura en el original. Línea 29: se reemplazó "agosto de 2025" por "el 27 de agosto de 2025". Línea 32: se reemplazó "paralizados" por "inactivos".
+  ✅ Datos verificados contra el original
+  ✏️ Ortografía: Línea 2: "Bomberos de la Ciudad activó" corregido a "Bomberos de la Ciudad activaron" (concordancia de número)
+  ✅ Revisión ortográfica OK
+  ℹ️ Contexto descartado por la revisión: Las paredes medianeras son estructuras compartidas entre dos propiedades linderas que requieren especial cuidado durante obras de construcción en terrenos adyacentes. Cuando se realizan trabajos de excavación o cimentación cerca de estas paredes, pueden surgir grietas o desprendimientos que afecten la estabilidad de ambos edificios. Por eso las autoridades de control supervisan estas intervenciones y pueden ordenar medidas de seguridad como apuntalamientos preventivos.
+  ✅ Título final (54 chars): Pared del colegio Guido Spano corre riesgo de derrumbe
+[sociedad1] TITULO (54/63): Pared del colegio Guido Spano corre riesgo de derrumbe
+[sociedad1] BAJADA (163/170): Un desprendimiento en la medianera de una escuela privada de Recoleta ocurrió durante el receso sin heridos y obligó la evacuación preventiva del edificio lindero.
+[sociedad1] TEXTO: 442 palabras
+📰 Scrapeando Infobae Sociedad...
+  ✅ Encontré nota sociedad: “Nunca quise que haga esto”: la sorprendente indagatoria a l
+  sociedad 2: “Nunca quise que haga esto”: la sorprendente indagatoria a la mujer de | https://www.infobae.com/sociedad/policiales/2026/12/28/yo-nunca-quise-que-haga-esto-la-sorprendente-indagatoria-a-la-mujer-del-ex-terrorista-leonardo-bertulazzi-presa-por-su-fuga/
+  🔎 Dato corregido: Bajada: agregó información no presente en original sobre "negó conocimiento previo". Texto: cambió "célula genovesa" por "destacado" y "Teníala" sin espacio se corrigió a "Tenía la".
+  🔎 Título corregido: 'Bettina Köpcke declaró sobre la fuga de Bertulazzi' → '"Nunca quise que haga esto": indagatoria a Bettina Köpcke'
+  ✅ Datos verificados contra el original
+  ✏️ Ortografía: Brigate Rosse → Brigadas Rojas
+  ✏️ Ortografía: "Tenía la esperanza que la Justicia argentina sea justicia" → "Tenía la esperanza de que la Justicia argentina sea justicia"
+  ✅ Revisión ortográfica OK
+  ℹ️ Contexto descartado por los controles: La extradición es un procedimiento legal mediante el cual un país entrega a una persona a otra nación para que sea juzgada o cumpla una condena. Argentina tiene tratados internacionales que la obligan a colaborar con otros países en estos casos. Cuando una persona enfrenta una extradición, puede perder su estatus de refugiado, que es un estatus especial que protege a quienes huyen de persecución en sus países de origen.
+  ✅ Título final (57 chars): "Nunca quise que haga esto": indagatoria a Bettina Köpcke
+[sociedad2] TITULO (57/63): "Nunca quise que haga esto": indagatoria a Bettina Köpcke
+[sociedad2] BAJADA (157/170): La médica alemana, pareja de Leonardo Bertulazzi, permanece detenida por favorecer su escape. Declaró ante la justicia y negó conocimiento previo de la fuga.
+[sociedad2] TEXTO: 527 palabras
+PRUEBA OK
