@@ -1,0 +1,20 @@
+RESULTADO: PRUEBA FALLO
+commit probado: 606459f02f278ac0cbc5ba20ccfc8b6e376429a8
+
+>> Tope de gasto activo: USD 0.50 por dia. Gastado hoy: USD 0.230
+=== 1) Revision ortografica ===
+  ✏️ Ortografía: Bajada: "mantendra" → "mantendrá" (tilde en palabra aguda)
+  ✏️ Ortografía: Bajada: "segun" → "según" (tilde en palabra grave)
+  ✏️ Ortografía: Texto: "aun" → "aún" (tilde diacrítica: todavía)
+  ✏️ Ortografía: Texto: "Mas" → "Más" (tilde diacrítica: cantidad)
+  ✏️ Ortografía: Texto: "el" → "él" (tilde diacrítica: pronombre)
+  ✏️ Ortografía: Texto: "confirmo" → "confirmó" (tilde en palabra aguda)
+  ✏️ Ortografía: Texto: "decision" → "decisión" (tilde en palabra aguda)
+  ✏️ Ortografía: Texto: "esta" → "está" (tilde diacrítica: verbo estar)
+  ✅ Revisión ortográfica OK
+TITULO: El gobierno de Kicillof ratificó que si se sostienen las PASO
+Traceback (most recent call last):
+  File "/tmp/prueba.py", line 12, in <module>
+    assert "sí se sostienen" in t, "NO corrigio el si/sí"
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: NO corrigio el si/sí
