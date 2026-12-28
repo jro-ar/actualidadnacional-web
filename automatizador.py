@@ -1188,9 +1188,12 @@ def avisar_posts_para_x():
 # 14/12/2026 (Jorge aprobó): mismo gasto (9 notas por corrida), distinto reparto.
 # Google casi no nos muestra la política del día (la ganan los diarios grandes) y sí nos muestra
 # sociedad, servicios, curiosidades y deportes. Antes: 6 política + 1 economía + 2 deportes.
-POLITICA_POR_CORRIDA = 4
+# 28/12/2026 (mejora semanal): en 28 días Google trajo más clics y apariciones con deportes
+# (Oliveira, Paraguay, Cherki, Monfils, Sergio Ramos, Colapinto) que con política. Mismo total (9):
+# 3 política + 2 sociedad + 1 economía + 3 deportes (antes 4 política y 2 deportes).
+POLITICA_POR_CORRIDA = 3
 SOCIEDAD_POR_CORRIDA = 2
-DEPORTES_POR_CORRIDA = 2
+DEPORTES_POR_CORRIDA = 3
 
 
 def _notas_de_seccion(session, seccion, cantidad, orden, max_titulo, max_bajada, etiqueta):
