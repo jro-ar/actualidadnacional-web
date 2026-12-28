@@ -54,6 +54,8 @@ PALABRAS_MALAS = {
     # preposiciones
     'y', 'o', 'a', 'en', 'que', 'con', 'por', 'para', 'ante', 'bajo',
     'cabe', 'hacia', 'hasta', 'sobre', 'tras', 'al', 'ni',
+    # 28/12/2026: preposiciones que también dejaban frases abiertas ("…lideró durante")
+    'durante', 'desde', 'entre', 'contra', 'según', 'sin', 'mediante',
     # pronombres posesivos/demostrativos (preceden a un sustantivo)
     'su', 'sus', 'mi', 'mis', 'tu', 'tus', 'nuestro', 'nuestra',
     'nuestros', 'nuestras', 'este', 'esta', 'estos', 'estas',
@@ -77,6 +79,36 @@ PALABRAS_MALAS = {
 }
 
 
+# 28/12/2026: un número suelto al final de un texto CORTADO deja la frase a medias
+# ("…que Fred Vasseur lideró durante cuatro" cuando decía "cuatro temporadas").
+# Solo se usa cuando el texto se cortó (si el texto original termina en un número, se respeta).
+NUMEROS_SUELTOS = {
+    'un', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez',
+    'once', 'doce', 'quince', 'veinte', 'treinta', 'cuarenta', 'cincuenta', 'cien', 'ciento',
+    'mil', 'millón', 'millones', 'miles', 'varios', 'varias', 'muchos', 'muchas', 'pocos', 'pocas',
+}
+
+
+def _es_numero_suelto(palabra):
+    p = palabra.lower().rstrip('.,;:')
+    return p in NUMEROS_SUELTOS or bool(re.fullmatch(r"[\d.,%$]+", p))
+
+
+def quitar_final_abierto(texto, cortado=False):
+    """Saca del final las palabras que dejan la frase abierta (y números sueltos si el texto se cortó)."""
+    texto = texto.rstrip(' ,;:')
+    for _ in range(20):
+        partes = texto.rsplit(' ', 1)
+        if len(partes) < 2:
+            break
+        ultima = partes[-1].lower().rstrip('.,;:')
+        if ultima in PALABRAS_MALAS or (cortado and _es_numero_suelto(partes[-1])):
+            texto = partes[0].rstrip(' ,;:')
+        else:
+            break
+    return texto
+
+
 def cortar_texto(texto, max_chars):
     """Corta el texto al límite de caracteres, eliminando
     palabras incompletas al final (artículos, preposiciones, adjetivos)."""
@@ -90,14 +122,8 @@ def cortar_texto(texto, max_chars):
         if pos >= len(cortado) * 0.5:
             cortado = cortado[:pos]
             break
-    # Eliminar palabras malas del final en loop hasta encontrar un cierre válido
-    for _ in range(20):  # máximo 20 iteraciones para no loop infinito
-        partes = cortado.rsplit(' ', 1)
-        if len(partes) > 1 and partes[-1].lower().rstrip('.,;:') in PALABRAS_MALAS:
-            cortado = partes[0]
-        else:
-            break
-    return cortado
+    # Eliminar palabras malas (y números sueltos, porque el texto se cortó) del final
+    return quitar_final_abierto(cortado, cortado=True)
 
 
 def titulo_es_completo(titulo):
@@ -636,6 +662,15 @@ Texto: {cuerpo_limpio[:limite_orig]}"""
     titulo, bajada, datos["texto"] = revisar_ortografia(titulo, bajada, datos["texto"], max_titulo, max_bajada)
     datos["texto"] = agregar_contexto(nota, titulo, bajada, datos["texto"])
     titulo, bajada, datos["texto"] = limpiar_marcas_ia(titulo), limpiar_marcas_ia(bajada), limpiar_marcas_ia(datos["texto"])
+    # 28/12/2026: control final (sin IA): nunca publicar título o bajada que terminen a medias.
+    bajada_ok = quitar_final_abierto(bajada)
+    if bajada_ok != bajada.rstrip(' ,;:'):
+        print(f"  ✂️ Bajada terminaba a medias: '{bajada}' → '{bajada_ok}'")
+        bajada = bajada_ok
+    if not titulo_es_completo(titulo):
+        raise Exception("el título final quedó incompleto")
+    if len(bajada) < 0.4 * max_bajada or not titulo_es_completo(bajada):
+        raise Exception("la bajada final quedó incompleta")
     print(f"  ✅ Título final ({len(titulo)} chars): {titulo}")
     return {**nota, "titulo": titulo, "bajada": bajada, "texto": datos["texto"]}
 
@@ -1188,9 +1223,12 @@ def avisar_posts_para_x():
 # 14/12/2026 (Jorge aprobó): mismo gasto (9 notas por corrida), distinto reparto.
 # Google casi no nos muestra la política del día (la ganan los diarios grandes) y sí nos muestra
 # sociedad, servicios, curiosidades y deportes. Antes: 6 política + 1 economía + 2 deportes.
-POLITICA_POR_CORRIDA = 4
+# 28/12/2026 (Jorge: "el sitio tiene que tener tráfico"): en 28 días Google trajo más clics y
+# apariciones con deportes (Oliveira, Paraguay, Cherki, Monfils, Sergio Ramos, Colapinto) que con
+# política. Mismo total (9): 3 política + 2 sociedad + 1 economía + 3 deportes (antes 4 y 2).
+POLITICA_POR_CORRIDA = 3
 SOCIEDAD_POR_CORRIDA = 2
-DEPORTES_POR_CORRIDA = 2
+DEPORTES_POR_CORRIDA = 3
 
 
 def _notas_de_seccion(session, seccion, cantidad, orden, max_titulo, max_bajada, etiqueta):

@@ -31,6 +31,13 @@ jobs:
           sys.path.insert(0, ".")
           import automatizador as a
 
+          print("=== 0) Cortes sin frases a medias ===")
+          c = a.cortar_texto("Jerome D'Ambrosio podría ocupar el puesto que Fred Vasseur lideró durante cuatro temporadas al frente", 84)
+          print("  corte:", c)
+          assert not c.endswith(("cuatro", "durante")), "El corte dejo la frase a medias"
+          assert a.cortar_texto("Boca le ganó a River por 2 a 1", 84) == "Boca le ganó a River por 2 a 1", "Rompio un texto que no habia que cortar"
+          assert a.quitar_final_abierto("El plan se votará durante") == "El plan se votará", "No saco la preposicion final"
+          assert a.quitar_final_abierto("Boca le ganó a River por 2 a 1") == "Boca le ganó a River por 2 a 1"
           print("=== 1) Revision ortografica ===")
           t, b, x = a.revisar_ortografia(
               "El gobierno de Kicillof ratificó que si se sostienen las PASO",
