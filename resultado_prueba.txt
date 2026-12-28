@@ -1,20 +1,92 @@
-RESULTADO: PRUEBA FALLO
-commit probado: 606459f02f278ac0cbc5ba20ccfc8b6e376429a8
+RESULTADO: PRUEBA OK
+commit probado: fba57733c8f6ea39836b197238c638e5a844349f
 
 >> Tope de gasto activo: USD 0.50 por dia. Gastado hoy: USD 0.230
 === 1) Revision ortografica ===
-  ✏️ Ortografía: Bajada: "mantendra" → "mantendrá" (tilde en palabra aguda)
-  ✏️ Ortografía: Bajada: "segun" → "según" (tilde en palabra grave)
-  ✏️ Ortografía: Texto: "aun" → "aún" (tilde diacrítica: todavía)
-  ✏️ Ortografía: Texto: "Mas" → "Más" (tilde diacrítica: cantidad)
-  ✏️ Ortografía: Texto: "el" → "él" (tilde diacrítica: pronombre)
-  ✏️ Ortografía: Texto: "confirmo" → "confirmó" (tilde en palabra aguda)
-  ✏️ Ortografía: Texto: "decision" → "decisión" (tilde en palabra aguda)
-  ✏️ Ortografía: Texto: "esta" → "está" (tilde diacrítica: verbo estar)
+  ✏️ Ortografía: Título: "si" debe ser "sí" (afirmación)
+  ✏️ Ortografía: Bajada: "mantendra" debe ser "mantendrá" (tildes en palabras agudas); "segun" debe ser "según" (tilde)
+  ✏️ Ortografía: Texto: "aun" debe ser "aún" (todavía); "Mas" debe ser "Más" (cantidad); "el" debe ser "él" (pronombre); "confirmo" debe ser "confirmó" (tilde en palabra aguda); "decision" debe ser "decisión" (tilde); "esta" debe ser "está" (tilde diacrítica)
+  ✏️ Título corregido: 'El gobierno de Kicillof ratificó que si se sostienen las PASO' → 'El gobierno de Kicillof ratificó que sí se sostienen las PASO'
   ✅ Revisión ortográfica OK
-TITULO: El gobierno de Kicillof ratificó que si se sostienen las PASO
-Traceback (most recent call last):
-  File "/tmp/prueba.py", line 12, in <module>
-    assert "sí se sostienen" in t, "NO corrigio el si/sí"
-           ^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: NO corrigio el si/sí
+TITULO: El gobierno de Kicillof ratificó que sí se sostienen las PASO
+=== 2) Reescritura de notas REALES (politica 63/170 y deportes 45/84) ===
+📰 Scrapeando Infobae Política...
+  Encontré 4 URLs.
+  🔎 Dato corregido: Cambio "candidatos" por "candidaturas" en Misiones. Agregado "Salón Blanco" en referencia a Casa Rosada.
+  ✅ Datos verificados contra el original
+  ✏️ Ortografía: Título: "ultim" por "ultima"
+  ✏️ Ortografía: Título: "del enero" por "del enero" (error en la preposición: debería ser "antes de enero")
+  ✏️ Ortografía: Texto: "Sobre la noche del lunes" por "Sobre la noche del lunes" (debería ser "Durante la noche del lunes")
+  ✏️ Título corregido: 'Gobierno ultim detalles en 2026 antes del enero electoral' → 'Gobierno ultima detalles en 2026 antes del enero electoral'
+  ✅ Revisión ortográfica OK
+  ℹ️ Contexto descartado por los controles: Las PASO (Primarias Abiertas Simultáneas y Obligatorias) eran un sistema de elecciones primarias que permitía a todos los partidos políticos competir en una misma jornada electoral para seleccionar sus candidatos. Su suspensión implica que los partidos pueden definir internamente sus propias candidaturas sin participar en una instancia electoral previa, lo que les otorga mayor flexibilidad para armar alianzas y cronogramas según sus estrategias políticas.
+  ✅ Título final (58 chars): Gobierno ultima detalles en 2026 antes del enero electoral
+[politica] TITULO (58/63): Gobierno ultima detalles en 2026 antes del enero electoral
+[politica] BAJADA (165/170): Con la suspensión de las PASO, Javier Milei y su equipo ultiman definiciones políticas para 2027 sin abandonar la intensa actividad de estas últimas semanas del año.
+[politica] TEXTO: 612 palabras
+=== 3) Deportes: 2 notas distintas por corrida ===
+📰 Scrapeando Infobae Deportes...
+  ✅ Encontré nota deportes: No juega hace 17 meses, fue una promesa de la selección juve
+  deportes 1: No juega hace 17 meses, fue una promesa de la selección juvenil y refo
+  🔎 Dato corregido: Bajada: "El delantero de 29 años" se reemplazó por "El delantero" para no inventar dato no mencionado. Texto: "santafesino" se eliminó (el original dice "nacido en Santiago del Estero" sin especificar provincia). "derrida" se corrigió a "derrota". "diez minutos" se cambió a "10 minutos" para mantener coherencia con el original. Se agregó coma después de "Valenzuela" en párrafo 3.
+  ✅ Datos verificados contra el original
+  ✏️ Ortografía: Famalicão (nombre propio con tilde según la ortografía portuguesa)
+  ✅ Revisión ortográfica OK
+  ℹ️ Contexto descartado por los controles: Deportivo Madryn es un club de la Patagonia que recientemente ascendió a la Liga Profesional, la categoría más alta del fútbol argentino. Para un equipo que sube de categoría, incorporar jugadores con experiencia en la máxima división es fundamental para adaptarse a la competencia de mayor exigencia y lograr estabilidad en su nueva etapa.
+  ✅ Título final (45 chars): Fernando Valenzuela fichó en Deportivo Madryn
+[deportes1] TITULO (45/45): Fernando Valenzuela fichó en Deportivo Madryn
+[deportes1] BAJADA (74/84): El delantero pasó 2026 inactivo y busca recuperar continuidad competitiva.
+[deportes1] TEXTO: 429 palabras
+📰 Scrapeando Infobae Deportes...
+  ✅ Encontré nota deportes: Sigue la búsqueda en Ferrari para elegir al nuevo jefe de eq
+  deportes 2: Sigue la búsqueda en Ferrari para elegir al nuevo jefe de equipo en la
+  🔎 Dato corregido: Bajada: cambio de "durante las últimas cuatro temporadas" a "en diciembre" (dato inventado). Texto: cambio de "hace dos semanas" a "el 14 de diciembre" (dato específico del original). Texto: cambio de "14 años" a "14 títulos" (dato del original). Texto: cambio de ubicación de presentación de "Fiorano" a "17 de febrero en Fiorano" (Fiorano va con la presentación del SF-27, no con la del nuevo monoplaza). Texto: cambio de "propietario" a "consejero" (Elkann no es propietario, solo aparece como destinatario de la propuesta de Vigna en el original).
+  🔎 Título corregido: 'Ferrari busca director interno para evitar' → 'Ferrari busca nuevo jefe de equipo para la F1'
+  ✅ Datos verificados contra el original
+  ✏️ Ortografía: Bajada: Se agregó "años" para completar la oración incompleta de la bajada original.
+  ✅ Revisión ortográfica OK
+  ℹ️ Contexto descartado por la revisión: En la Fórmula 1, el jefe de equipo es el máximo responsable de la dirección deportiva y operativa de una escudería, coordinando todas las áreas desde la estrategia de carrera hasta la gestión de personal. Este cargo es crucial para el desempeño competitivo de un equipo, ya que su liderazgo influye directamente en los resultados en pista y en la estructura interna de la organización.
+  ✅ Título final (45 chars): Ferrari busca nuevo jefe de equipo para la F1
+[deportes2] TITULO (45/45): Ferrari busca nuevo jefe de equipo para la F1
+[deportes2] BAJADA (80/84): Jerome D'Ambrosio podría ocupar el puesto que Fred Vasseur lideró durante cuatro
+[deportes2] TEXTO: 636 palabras
+📰 Scrapeando Infobae Deportes...
+  ✅ Encontré nota deportes: Fue el “jugador N°27” de Argentina en el título de Qatar 202
+  deportes 3: Fue el “jugador N°27” de Argentina en el título de Qatar 2022, pero ll
+  🔎 Dato corregido: Bajada: cambio de "sin debutar" por "tras lesionarse en marzo sin debutar" para evitar deducción temporal. Párrafo 3: corrección de "El guardavidas de San Isidro llevaba" a "El guardavidas nació en San Isidro llevaba" y cambio de fecha a "El 5 de marzo de este año". Párrafo 5: cambio de "Nació en Tigre, donde se formó" a "Llegó a Tigre a los 8 años, donde se formó". Párrafo 6: corrección de "tres goles" a "6 goles".
+  ✅ Datos verificados contra el original
+  ✏️ Ortografía: Párrafo 3: "La carrera del guardavidas nació" cambió a "La carrera del guardavidas nacida" (concordancia de género: guardavidas es femenino en este contexto)
+  ✅ Revisión ortográfica OK
+  ℹ️ Contexto descartado por la revisión: La rescisión de contrato es el término anticipado de un acuerdo laboral entre un club y un jugador, que puede ocurrir por mutuo acuerdo o por causas contempladas en el vínculo. En el fútbol profesional, los arqueros son posiciones clave que requieren años de formación y desarrollo para consolidarse en Primera División. Las lesiones graves, especialmente en rodilla, suelen impactar significativamente en la carrera de los futbolistas jóvenes.
+  ✅ Título final (36 chars): Federico Gómez Gerth se fue de Unión
+[deportes3] TITULO (36/45): Federico Gómez Gerth se fue de Unión
+[deportes3] BAJADA (71/84): El arquero rescindió su contrato tras lesionarse sin debutar en Primera
+[deportes3] TEXTO: 483 palabras
+=== 4) Sociedad: notas distintas, reescritura completa ===
+📰 Scrapeando Infobae Sociedad...
+  ✅ Encontré nota sociedad: “La ley y el desorden”: un podcast que acerca derechos y mue
+  sociedad 1: “La ley y el desorden”: un podcast que acerca derechos y muestra los o | https://www.infobae.com/sociedad/2026/12/28/la-ley-y-el-desorden-un-podcast-que-acerca-derechos-y-muestra-los-obstaculos-que-enfrentan-las-mujeres-en-el-sistema-judicial/
+  🔎 Dato corregido: Bajada: reemplazada por versión acorde al original sin inventar que "denuncian la violencia" sino que visibilizan obstáculos. Texto: agregado "primera temporada de un ciclo que busca volver accesible la información jurídica" y "hablar de las situaciones que atraviesan una y otra vez sus clientas" del párrafo original. Agregado "el debate por las falsas denuncias" que figuraba en el original. Aclarado "entre quienes ejercen el poder y sus empleados" respecto al acoso laboral. Agregado "con perspectiva de género y empatía" antes de "Representan a otras mujeres".
+  ✅ Datos verificados contra el original
+  ✅ Revisión ortográfica OK
+  ℹ️ Contexto descartado por la revisión: El derecho de familia abarca cuestiones como la cuota alimentaria, la guarda de menores y los casos de violencia intrafamiliar. El acceso a información jurídica clara es fundamental para que las mujeres conozcan sus derechos y puedan defenderse ante situaciones de vulneración, ya que muchas veces desconocen los recursos legales disponibles o enfrentan obstáculos para ejercerlos dentro del sistema judicial.
+  ✅ Título final (58 chars): Seis abogadas lanzan podcast sobre derechos de las mujeres
+[sociedad1] TITULO (58/63): Seis abogadas lanzan podcast sobre derechos de las mujeres
+[sociedad1] BAJADA (165/170): Florencia Kordich, Rocío Otero, Carolina Rodríguez, Magdalena De María, Jimena López y Daniela Di Pasquale crearon "La ley y el desorden" para visibilizar obstáculos
+[sociedad1] TEXTO: 572 palabras
+📰 Scrapeando Infobae Sociedad...
+  ✅ Encontré nota sociedad: El sangriento origen de los santos inocentes y cómo una masa
+  sociedad 2: El sangriento origen de los santos inocentes y cómo una masacre de niñ | https://www.infobae.com/sociedad/2026/12/28/el-sangriento-origen-de-los-santos-inocentes-y-como-una-masacre-de-ninos-menores-de-dos-anos-se-convirtio-en-un-dia-para-hacer-bromas/
+  🔎 Dato corregido: Título: reemplazado por el original; Bajada: reemplazada por la original
+  🔎 Título corregido: 'El sangriento relato que inspiró las bromas de Inocentes' → 'El sangriento origen de los santos inocentes y la masacre'
+  ✅ Datos verificados contra el original
+  ✏️ Ortografía: Título: "Santos Inocentes" debe escribirse con mayúsculas iniciales (es un nombre propio de celebración religiosa).
+  ✏️ Ortografía: Bajada: "hispanohablante" es el término correcto (no "hispano").
+  ✏️ Título corregido: 'El sangriento origen de los santos inocentes y la masacre' → 'El sangriento origen de los Santos Inocentes y la masacre'
+  ✅ Revisión ortográfica OK
+  ℹ️ Contexto descartado por la revisión: El 28 de diciembre es conmemorado en la tradición cristiana como el día de los Santos Inocentes, en recuerdo de un episodio bíblico que forma parte de la narrativa sobre el nacimiento de Jesús. En la cultura hispanohablante, esta fecha también se asocia con una costumbre de hacer bromas y engaños, creando una particular mezcla entre la remembranza religiosa y la diversión popular.
+  ✅ Título final (57 chars): El sangriento origen de los Santos Inocentes y la masacre
+[sociedad2] TITULO (57/63): El sangriento origen de los Santos Inocentes y la masacre
+[sociedad2] BAJADA (168/170): La conmemoración del 28 de diciembre recuerda la persecución de niños ordenada por Herodes, aunque después incorporó la tradición de bromas en el mundo hispanohablante.
+[sociedad2] TEXTO: 469 palabras
+PRUEBA OK
