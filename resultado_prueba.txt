@@ -1,0 +1,23 @@
+RESULTADO: PRUEBA FALLO
+commit probado: 1e12e8a42958b924caa9bd1553f7fb32e453bb74
+
+>> Tope de gasto activo: USD 0.50 por dia. Gastado hoy: USD 0.228
+=== 0) Cortes sin frases a medias ===
+  corte: Jerome D'Ambrosio podría ocupar el puesto que Fred Vasseur lideró
+=== 0b) Deportes solo si es importante o de figura reconocida ===
+=== 1) Revision ortografica ===
+  ✏️ Ortografía: Bajada: "mantendra" → "mantendrá" (tildar palabra aguda terminada en vocal)
+  ✏️ Ortografía: Bajada: "segun" → "según" (tildar palabra aguda terminada en "n")
+  ✏️ Ortografía: Texto: "aun" → "aún" (tilde diacrítica: todavía)
+  ✏️ Ortografía: Texto: "Mas" → "Más" (tilde diacrítica: cantidad, no "pero")
+  ✏️ Ortografía: Texto: "el" → "él" (tilde diacrítica: pronombre personal)
+  ✏️ Ortografía: Texto: "confirmo" → "confirmó" (tildar palabra aguda terminada en vocal)
+  ✏️ Ortografía: Texto: "decision" → "decisión" (tildar palabra aguda terminada en "n")
+  ✏️ Ortografía: Texto: "esta" → "está" (tilde diacrítica: verbo estar)
+  ✅ Revisión ortográfica OK
+TITULO: El gobierno de Kicillof ratificó que si se sostienen las PASO
+Traceback (most recent call last):
+  File "/tmp/prueba.py", line 24, in <module>
+    assert "sí se sostienen" in t, "NO corrigio el si/sí"
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: NO corrigio el si/sí
