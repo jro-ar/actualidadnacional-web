@@ -38,6 +38,11 @@ jobs:
           assert a.cortar_texto("Boca le ganó a River por 2 a 1", 84) == "Boca le ganó a River por 2 a 1", "Rompio un texto que no habia que cortar"
           assert a.quitar_final_abierto("El plan se votará durante") == "El plan se votará", "No saco la preposicion final"
           assert a.quitar_final_abierto("Boca le ganó a River por 2 a 1") == "Boca le ganó a River por 2 a 1"
+          print("=== 0b) Deportes solo si es importante o de figura reconocida ===")
+          assert not a.deporte_relevante("No juega hace 17 meses, fue una promesa de la selección juvenil y reforzará a Deportivo Madryn")
+          assert a.deporte_relevante("La Selección Argentina de Scaloni viaja a Miami")
+          assert a.deporte_relevante("Colapinto probará el nuevo auto de Alpine en la Fórmula 1")
+          assert not a.deporte_relevante("Una bocanada de aire para el club del ascenso")
           print("=== 1) Revision ortografica ===")
           t, b, x = a.revisar_ortografia(
               "El gobierno de Kicillof ratificó que si se sostienen las PASO",
@@ -75,13 +80,16 @@ jobs:
           vistas = set(); ok_dep = 0
           for n in range(1, a.DEPORTES_POR_CORRIDA + 1):
               nd = a.obtener_nota_deportes_infobae(excluir=vistas)
+              if not nd and n > 1:
+                  print(f"  (no hubo otra nota de deportes relevante: se publican menos, bien)"); break
               assert nd, f"No se encontro nota de deportes {n}"
+              assert a.deporte_relevante(nd["titulo_original"] + " " + nd.get("bajada_original", "")), "Paso una nota de deportes poco relevante"
               assert nd["url"] not in vistas, "Repitio la misma nota de deportes"
               vistas.add(nd["url"])
               print(f"  deportes {n}: {nd['titulo_original'][:70]}")
               if probar(nd, 45, 84, f"deportes{n}"):
                   ok_dep += 1
-          assert len(vistas) == a.DEPORTES_POR_CORRIDA
+          assert len(vistas) <= a.DEPORTES_POR_CORRIDA
           assert ok_dep >= 1, "Ninguna nota de deportes paso la reescritura"
 
           print("=== 4) Sociedad: notas distintas, reescritura completa ===")

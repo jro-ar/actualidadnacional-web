@@ -469,6 +469,43 @@ def combinar_fuentes(nota, otra):
             "urls_extra": [otra["url"]]}
 
 
+# 29/12/2026 (Jorge): "no podemos irnos tanto al deporte, salvo que la noticia sea importante o de
+# algún profesional reconocido". Una nota de deportes solo entra si su título o bajada original nombra
+# algo de esta lista (selección, grandes clubes, torneos importantes, figuras conocidas). Sin IA, costo cero.
+DEPORTES_RELEVANTES = [
+    # selección y figuras argentinas
+    "seleccion argentina", "scaloneta", "scaloni", "messi", "dibu", "lautaro", "julian alvarez",
+    "enzo fernandez", "mac allister", "de paul", "di maria", "otamendi", "mastantuono", "leandro paredes",
+    "colapinto", "maradona", "ginobili", "campazzo", "del potro", "cerundolo", "etcheverry", "navone",
+    "los pumas", "las leonas", "los leones", "retegui", "afa", "tapia", "riquelme", "gallardo",
+    "agüero", "aguero", "tevez", "simeone", "pochettino", "bielsa", "pekerman", "sabella",
+    # clubes grandes
+    "boca", "river", "racing", "independiente", "san lorenzo", "estudiantes", "velez", "huracan",
+    "newell", "rosario central", "talleres", "real madrid", "barcelona", "psg", "manchester",
+    "liverpool", "chelsea", "arsenal", "bayern", "juventus", "inter miami", "atletico de madrid",
+    # torneos y eventos importantes
+    "mundial", "copa del mundo", "copa america", "libertadores", "sudamericana", "champions",
+    "balon de oro", "juegos olimpicos", "formula 1", "f1", "gran premio", "wimbledon",
+    "roland garros", "us open", "australian open", "copa davis", "super bowl", "nba", "ufc",
+    "dakar", "superclasico", "seleccion mayor", "olimpiadas",
+    # figuras internacionales
+    "cristiano ronaldo", "mbappe", "neymar", "haaland", "yamal", "guardiola", "ancelotti",
+    "verstappen", "hamilton", "fernando alonso", "ferrari", "sinner", "alcaraz", "djokovic", "nadal",
+    "federer", "lebron", "curry", "canelo", "charles oliveira", "tyson", "bolt",
+]
+
+
+def _sin_tildes(t):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", t.lower()) if unicodedata.category(c) != "Mn")
+
+
+def deporte_relevante(texto):
+    """True si la nota de deportes es de un tema importante o de una figura reconocida."""
+    t = _sin_tildes(texto)
+    return any(re.search(rf"\b{re.escape(_sin_tildes(p))}\b", t) for p in DEPORTES_RELEVANTES)
+
+
 def obtener_nota_seccion_infobae(seccion, excluir=()):
     """Primera nota nueva (no publicada) de una sección de Infobae: 'deportes', 'sociedad', etc."""
     print(f"📰 Scrapeando Infobae {seccion.capitalize()}...")
@@ -496,6 +533,9 @@ def obtener_nota_seccion_infobae(seccion, excluir=()):
             for sel in [".article-subheadline", "h2", ".summary"]:
                 b = soup2.select_one(sel)
                 if b: bajada = b.get_text(strip=True); break
+            if seccion == "deportes" and not deporte_relevante(f"{titulo} {bajada}"):
+                print(f"  ↪ Deportes poco relevante, no se usa: {titulo[:60]}")
+                continue
             parrafos = extraer_parrafos(soup2)
             if not parrafos: continue
             img_url = extraer_imagen_meta(soup2) or extraer_imagen_contenido(soup2)
@@ -1226,9 +1266,11 @@ def avisar_posts_para_x():
 # 28/12/2026 (Jorge: "el sitio tiene que tener tráfico"): en 28 días Google trajo más clics y
 # apariciones con deportes (Oliveira, Paraguay, Cherki, Monfils, Sergio Ramos, Colapinto) que con
 # política. Mismo total (9): 3 política + 2 sociedad + 1 economía + 3 deportes (antes 4 y 2).
-POLITICA_POR_CORRIDA = 3
+# 29/12/2026: Jorge pidió no irse tanto al deporte → vuelve a 4 política + 2 sociedad + 1 economía +
+# 2 deportes, y deportes solo si es importante o de una figura reconocida (deporte_relevante).
+POLITICA_POR_CORRIDA = 4
 SOCIEDAD_POR_CORRIDA = 2
-DEPORTES_POR_CORRIDA = 3
+DEPORTES_POR_CORRIDA = 2
 
 
 def _notas_de_seccion(session, seccion, cantidad, orden, max_titulo, max_bajada, etiqueta):
