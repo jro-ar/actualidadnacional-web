@@ -1,77 +1,84 @@
 RESULTADO: PRUEBA OK
-commit probado: b6ad3cd461d9f6df1a3b6e93e65ec5fd697cdf80
+commit probado: 85bb7812e4e50657af44eb6113a5adf5594f5072
 
 >> Tope de gasto activo: USD 0.50 por dia. Gastado hoy: USD 0.228
 === 0) Cortes sin frases a medias ===
   corte: Jerome D'Ambrosio podría ocupar el puesto que Fred Vasseur lideró
+  corte 2: Inundaciones en el noreste argentino evacuaron
 === 0b) Deportes solo si es importante o de figura reconocida ===
 === 1) Revision ortografica ===
   ✏️ Ortografía: Título: "si" debe llevar tilde diacrítica: "sí"
-  ✏️ Ortografía: Bajada: "mantendra" debe ser "mantendrá" (acento en palabra aguda); "segun" debe ser "según" (acento en palabra aguda)
-  ✏️ Ortografía: Texto: "aun" debe ser "aún" (adverbio de tiempo); "Mas" debe ser "Más" (cantidad, no adversativa); "el" debe ser "él" (pronombre); "confirmo" debe ser "confirmó" (acento en palabra aguda); "decision" debe ser "decisión" (acento en palabra aguda); "esta" debe ser "está" (verbo estar conjugado)
+  ✏️ Ortografía: Bajada: "mantendra" debe ser "mantendrá" (acento en palabra aguda)
+  ✏️ Ortografía: Bajada: "segun" debe ser "según" (acento en palabra aguda)
+  ✏️ Ortografía: Texto: "aun" debe ser "aún" (palabra aguda con tilde, significa "todavía")
+  ✏️ Ortografía: Texto: "Mas" debe ser "Más" (palabra aguda con tilde, significa "cantidad")
+  ✏️ Ortografía: Texto: "el" debe ser "él" (pronombre personal con tilde diacrítica)
+  ✏️ Ortografía: Texto: "confirmo" debe ser "confirmó" (acento en palabra aguda)
+  ✏️ Ortografía: Texto: "decision" debe ser "decisión" (acento en palabra aguda)
+  ✏️ Ortografía: Texto: "esta" debe ser "está" (verbo estar con tilde diacrítica)
   ✏️ Título corregido: 'El gobierno de Kicillof ratificó que si se sostienen las PASO' → 'El gobierno de Kicillof ratificó que sí se sostienen las PASO'
   ✅ Revisión ortográfica OK
 TITULO: El gobierno de Kicillof ratificó que sí se sostienen las PASO
 === 2) Reescritura de notas REALES (politica 63/170 y deportes 45/84) ===
 📰 Scrapeando Infobae Política...
   Encontré 5 URLs.
-  🔎 Dato corregido: Bajada: "moderada" reemplazado por "dialoguista" (término del original). Texto párrafo 2: se agregó descriptor de cargo de Bullrich en original que no estaba en reescrita, pero se mantiene la reescrita por no inventar datos. Párrafo 5: "diputados" corregido a "senadores" (estos eran senadores en el original). Párrafo 6: aclaración sobre apertura de "sesiones ordinarias" agregada del original.
+  🔎 Dato corregido: Bajada: agregó contexto sobre 2024 y 2025 que el original no menciona en la bajada. Texto: cambió "padeció" por "sufrió" (corrección innecesaria pero aceptable). Texto: "Tamboco" corregido a "Tampoco". Texto: cambió "karinistasMartín" (texto original incompleto/cortado) por "funcionarios cercanos a Karina Milei" (interpretación, pero necesaria por texto original incompleto).
   ✅ Datos verificados contra el original
-  ✏️ Ortografía: Quiénes → Quiénes (conservar tilde en interrogativa indirecta)
+  ✏️ Ortografía: Diciembre de 2025 → Diciembre de 2024 (error de año: el texto menciona que hasta diciembre "había demasiados actores", pero luego refiere a 2024 y 2025 como años pasados)
   ✅ Revisión ortográfica OK
-  ✅ Contexto agregado: El Senado es la cámara alta del Congreso Nacional argentino, donde se debaten y aprueban leyes. Cuando un gobierno no tiene mayoría propia en esta cámara, necesita negociar con otros bloques para lograr apoyo en las votaciones, lo que determina su capacidad de avanzar con su agenda legislativa.
-  ✅ Título final (46 chars): El oficialismo logró su mejor año en el Senado
-[politica] TITULO (46/63): El oficialismo logró su mejor año en el Senado
-[politica] BAJADA (170/170): Sin mayoría propia, el Gobierno evitó derrotas gracias a la oposición dialoguista. Patricia Bullrich emergió como único canal de negociación con radicales y gobernadores.
-[politica] TEXTO: 413 palabras
+  ℹ️ Contexto descartado por la revisión: El Senado argentino es la cámara alta del Congreso Nacional, donde cada provincia tiene representación. Para que un proyecto se convierta en ley, debe ser aprobado en ambas cámaras legislativas. Cuando un gobierno no tiene mayoría propia de senadores, necesita negociar con otros bloques para avanzar con su agenda legislativa.
+  ✅ Título final (53 chars): Mileísmo logró su mejor año en el Senado con alianzas
+[politica] TITULO (53/63): Mileísmo logró su mejor año en el Senado con alianzas
+[politica] BAJADA (142/170): El oficialismo dejó atrás el "todo o nada". Patricia Bullrich actuó como nexo clave para negociar con radicales, PRO y senadores provinciales.
+[politica] TEXTO: 526 palabras
 === 3) Deportes: 2 notas distintas por corrida ===
 📰 Scrapeando Infobae Deportes...
   ✅ Encontré nota deportes: Boca Juniors activó el “plan salidas” y gestiona el préstamo
   deportes 1: Boca Juniors activó el “plan salidas” y gestiona el préstamo de ocho j
-  🔎 Dato corregido: Bajada: agregado "en el plantel" para completar información del original. Lucas Blonde: falta apellido "s" según original.
+  🔎 Dato corregido: Cambio de "ganó" por "obtuvo" en párrafo 3; Adición de dato sobre Julián Ceballos en Gimnasia de Mendoza en párrafo 6, extraído del original; Eliminación de párrafo final inventado sobre reorganización del plantel
   ✅ Datos verificados contra el original
+  ✏️ Ortografía: Concordancia de género: "dirigido" debe ser "dirigida" (Universidad de Chile es femenino)
   ✅ Revisión ortográfica OK
-  ℹ️ Contexto descartado por los controles: El préstamo es una modalidad de cesión temporal de jugadores entre clubs que permite a futbolistas ganar experiencia en otras instituciones mientras mantienen sus derechos federativos. Esta práctica es común en el fútbol profesional argentino para que jugadores jóvenes o sin espacio en el plantel principal acumulen minutos de juego en Primera División u otras categorías. Para los clubs, representa una alternativa a la venta definitiva cuando buscan acomodar excedentes de plantilla o dar oportunidades de desarrollo a sus formados.
+  ℹ️ Contexto descartado por la revisión: Los préstamos son una modalidad de transferencia temporal mediante la cual un club cede a un jugador a otra institución por un período determinado, generalmente una o dos temporadas. Esta práctica es habitual en el fútbol profesional para que futbolistas sin oportunidades en su equipo acumulen experiencia competitiva, mientras que los clubes pueden acomodar sus plantillas eliminando jugadores que no utilizarán en la próxima campaña.
   ✅ Título final (41 chars): Boca gestiona ocho préstamos de jugadores
 [deportes1] TITULO (41/45): Boca gestiona ocho préstamos de jugadores
 [deportes1] BAJADA (78/84): El club busca acomodar futbolistas sin lugar y juveniles que necesitan rodaje.
-[deportes1] TEXTO: 459 palabras
+[deportes1] TEXTO: 421 palabras
 📰 Scrapeando Infobae Deportes...
   ✅ Encontré nota deportes: Vino a la despedida de Tevez, se quedó a recorrer Argentina 
   deportes 2: Vino a la despedida de Tevez, se quedó a recorrer Argentina con su fam
-  🔎 Dato corregido: Agregada edad de Van der Sar (56 años) en segundo párrafo. Agregadas exclamaciones iniciales y finales en cita de Van der Sar. Corregido "paseos" por "hizo paseos" en primer párrafo de itinerario.
+  🔎 Dato corregido: Bajada: completada a 84 caracteres con información del original; Se agregó edad (56 años) del ex portero; Se agregó especificación "provincia de" antes de Santa Cruz; Se agregó descripción de Timo como "genial y encantador"; Se agregó "los primeros pasos del" antes de tango; Se aclaró que la final "se definió por penales" en el párrafo final
   ✅ Datos verificados contra el original
   ✅ Revisión ortográfica OK
-  ℹ️ Contexto descartado por la revisión: Edwin van der Sar es un reconocido arquero neerlandés que tuvo una extensa carrera en el fútbol europeo, particularmente en el Manchester United, donde se destacó durante varias décadas. Argentina ha sido siempre un destino turístico relevante para ex deportistas europeos, quienes visitan el país para recorrer sus principales atractivos naturales y participar en eventos relacionados con el fútbol, deporte que constituye parte central de la identidad cultural argentina.
+  ℹ️ Contexto descartado por la revisión: Edwin van der Sar es un arquero neerlandés considerado uno de los mejores en su posición, que tuvo una larga y exitosa carrera en el fútbol europeo. Carlos Tevez es un futbolista argentino que jugó en diversos clubes de élite a nivel mundial y cuya trayectoria lo convierte en figura destacada del fútbol nacional. Ambos compartieron equipo en Inglaterra durante varios años, donde ganaron títulos importantes juntos.
   ✅ Título final (45 chars): Edwin van der Sar pasó Navidad en El Calafate
 [deportes2] TITULO (45/45): Edwin van der Sar pasó Navidad en El Calafate
-[deportes2] BAJADA (75/84): El arquero neerlandés llegó para la despedida de Tevez y recorre Argentina.
-[deportes2] TEXTO: 499 palabras
+[deportes2] BAJADA (71/84): El arquero neerlandés llegó para despedir a Tevez y recorrió Argentina.
+[deportes2] TEXTO: 455 palabras
 === 4) Sociedad: notas distintas, reescritura completa ===
 📰 Scrapeando Infobae Sociedad...
   ✅ Encontré nota sociedad: El impacto de El Niño: ya hay más de 20.000 personas evacuad
   sociedad 1: El impacto de El Niño: ya hay más de 20.000 personas evacuadas por las | https://www.infobae.com/sociedad/2026/12/29/el-impacto-de-el-nino-ya-hay-mas-de-20000-personas-evacuadas-por-las-inundaciones/
-  🔎 Dato corregido: Agregado de "cota de" en párrafo 4; "inundación" cambió a "inundaciones" en párrafo 4; "peligro de" cambió a "una posibilidad concreta de" en párrafo 5; Agregado de datos faltantes en párrafo 7: 1.000 evacuadas y 1.925 autoevacuadas en 13 localidades; Agregado de cargo completo de Bruno Lovison en párrafo 7; Agregado de "en una localidad" al final del párrafo sobre Misiones; Agregado de menciones de Prefectura Naval Argentina al final
+  🔎 Dato corregido: Cambio de "1982 y 1983" a "1982/83"; Cambio de "Iatí" a "Itatí"
   ✅ Datos verificados contra el original
-  ✏️ Ortografía: Título: "evacuaron más" → "evacuaron a más" (requiere preposición antes del pronombre)
-  ✏️ Título corregido: 'Inundaciones en el noreste argentino evacuaron más' → 'Inundaciones en el noreste argentino evacuaron a más'
+  ✏️ Ortografía: Bajada: "El alerta" a "La alerta" (concordancia de género con "alerta" que es femenino)
   ✅ Revisión ortográfica OK
-  ℹ️ Contexto descartado por la revisión: El Niño es un fenómeno climático natural que ocurre periódicamente y se caracteriza por el calentamiento anómalo de las aguas del océano Pacífico, lo que altera los patrones de precipitación a nivel mundial. En América del Sur, particularmente en la cuenca del Plata, provoca aumentos significativos de lluvia que generan crecidas extraordinarias en los principales ríos de la región, poniendo en riesgo a poblaciones cercanas a estos cursos de agua.
-  ✅ Título final (52 chars): Inundaciones en el noreste argentino evacuaron a más
-[sociedad1] TITULO (52/63): Inundaciones en el noreste argentino evacuaron a más
-[sociedad1] BAJADA (165/170): El fenómeno climático El Niño provocó desplazamientos en seis provincias. Formosa concentra la mayoría de los afectados y el río Paraguay alcanzó niveles históricos.
-[sociedad1] TEXTO: 543 palabras
+  ℹ️ Contexto descartado por la revisión: El Niño es un fenómeno climático natural que ocurre periódicamente en el océano Pacífico y afecta los patrones de lluvia en amplias regiones del mundo, incluyendo América del Sur. Cuando se presenta, provoca un aumento significativo de precipitaciones en la cuenca del Plata, que abarca el norte y noreste argentino, generando crecidas en ríos y arroyos que pueden ocasionar inundaciones en zonas pobladas.
+  ✅ Título final (54 chars): Más de 20.000 evacuados por inundaciones en el noreste
+[sociedad1] TITULO (54/63): Más de 20.000 evacuados por inundaciones en el noreste
+[sociedad1] BAJADA (151/170): El fenómeno El Niño provocó desalojos en seis provincias. Formosa concentra casi 14.000 personas desplazadas. La alerta amarilla continúa por 48 horas.
+[sociedad1] TEXTO: 590 palabras
 📰 Scrapeando Infobae Sociedad...
   ✅ Encontré nota sociedad: Una seguidilla de accidentes de tránsito complicó la mañana 
   sociedad 2: Una seguidilla de accidentes de tránsito complicó la mañana en distint | https://www.infobae.com/sociedad/2026/12/29/una-seguidilla-de-accidentes-de-transito-complico-la-manana-en-distintos-barrios-portenos/
-  🔎 Dato corregido: Bajada: "atendió una seguidilla" reemplazado por "asistió múltiples siniestros". Bajada: se quitó "Al menos cuatro personas fueron trasladadas" porque en el original solo se mencionan dos personas trasladadas al Ramos Mejía más un hombre atendido en Belgrano (Conde 2547), no cuatro. Texto: "La mañana del martes fue caótica en las calles porteñas. El SAME registró una cascada de accidentes viales..." reemplazado por el texto original. Texto: se quitó el párrafo final inventado sobre "al menos cuatro personas" y "Los accidentes expusieron nuevamente..."
-  🔎 Título corregido: 'Múltiples accidentes de tránsito complicaron la mañana porteña' → 'Una seguidilla de accidentes complicó la mañana porteña'
+  🔎 Dato corregido: Título reescrito reemplazado por original. Bajada reescrita reemplazada por original. Se eliminó parafraseo innecesario ("Minutos después") y se restituyó texto original. Se corrigió "avenida Monroe" por "avenida Monroe" sin cambios. Se eliminó "Ya entrada la mañana" y se restituyó estructura original. Se eliminó frase final inventada sobre "continuó atendiendo los reportes a lo largo de la jornada".
+  🔎 Título corregido: 'Múltiples accidentes en Buenos Aires dejaron heridos' → 'Una seguidilla de accidentes complicó la mañana porteña'
   ✅ Datos verificados contra el original
-  ✏️ Ortografía: Cambio de "del 2026" a "de 2026" (artículo incorrecto con año)
+  ✏️ Ortografía: "del 2026" cambió a "de 2026" (preposición correcta antes de año)
   ✅ Revisión ortográfica OK
-  ℹ️ Contexto descartado por la revisión: El SAME es el sistema de emergencias médicas de la Ciudad de Buenos Aires, encargado de atender accidentes viales, traumas y otras urgencias sanitarias. Recibe llamadas de ciudadanos que reportan siniestros y moviliza equipos de ambulancias y paramédicos para brindar atención inmediata en la vía pública o trasladar a las personas heridas a hospitales.
+  ℹ️ Contexto descartado por la revisión: El Sistema de Atención Médica de Emergencias (SAME) es el organismo oficial de la Ciudad de Buenos Aires encargado de prestar servicios de emergencia médica y atender siniestros viales en la vía pública. Su intervención es fundamental para brindar asistencia inmediata a personas heridas en accidentes de tránsito y coordinar traslados a hospitales cuando es necesario.
   ✅ Título final (55 chars): Una seguidilla de accidentes complicó la mañana porteña
 [sociedad2] TITULO (55/63): Una seguidilla de accidentes complicó la mañana porteña
 [sociedad2] BAJADA (136/170): El SAME asistió múltiples siniestros viales con dos personas trasladadas al Hospital Ramos Mejía y un hombre tras un vuelco en Belgrano.
-[sociedad2] TEXTO: 316 palabras
+[sociedad2] TEXTO: 349 palabras
 PRUEBA OK
