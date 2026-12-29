@@ -56,6 +56,8 @@ PALABRAS_MALAS = {
     'cabe', 'hacia', 'hasta', 'sobre', 'tras', 'al', 'ni',
     # 28/12/2026: preposiciones que también dejaban frases abiertas ("…lideró durante")
     'durante', 'desde', 'entre', 'contra', 'según', 'sin', 'mediante',
+    # 29/12/2026: cuantificadores que dejaban títulos a medias ("…evacuaron a más")
+    'más', 'menos', 'muy', 'tan', 'tanto', 'tanta', 'casi', 'cerca', 'alrededor',
     # pronombres posesivos/demostrativos (preceden a un sustantivo)
     'su', 'sus', 'mi', 'mis', 'tu', 'tus', 'nuestro', 'nuestra',
     'nuestros', 'nuestras', 'este', 'esta', 'estos', 'estas',

@@ -38,6 +38,10 @@ jobs:
           assert a.cortar_texto("Boca le ganó a River por 2 a 1", 84) == "Boca le ganó a River por 2 a 1", "Rompio un texto que no habia que cortar"
           assert a.quitar_final_abierto("El plan se votará durante") == "El plan se votará", "No saco la preposicion final"
           assert a.quitar_final_abierto("Boca le ganó a River por 2 a 1") == "Boca le ganó a River por 2 a 1"
+          assert not a.titulo_es_completo("Inundaciones en el noreste argentino evacuaron a más"), "No detecto titulo cortado en 'más'"
+          c2 = a.cortar_texto("Inundaciones en el noreste argentino evacuaron a más de 4.000 personas", 63)
+          print("  corte 2:", c2)
+          assert a.titulo_es_completo(c2) and not c2.endswith(("más", "4.000", "de"))
           print("=== 0b) Deportes solo si es importante o de figura reconocida ===")
           assert not a.deporte_relevante("No juega hace 17 meses, fue una promesa de la selección juvenil y reforzará a Deportivo Madryn")
           assert a.deporte_relevante("La Selección Argentina de Scaloni viaja a Miami")
